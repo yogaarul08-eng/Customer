@@ -168,8 +168,10 @@ def load_sample_dataset(
     settings = get_settings()
     sample_dir = settings.sample_data_path
     if not sample_dir.exists():
-        # Fallback relative to backend folder
-        sample_dir = Path(__file__).resolve().parents[4] / "sample_data"
+        # Check backend/sample_data (isolated service deploy) then repo-root sample_data
+        backend_sample = Path(__file__).resolve().parents[3] / "sample_data"
+        repo_sample = Path(__file__).resolve().parents[4] / "sample_data"
+        sample_dir = backend_sample if backend_sample.exists() else repo_sample
 
     if payload.sample_key == "telco":
         file_path = sample_dir / "telco_churn_sample.csv"

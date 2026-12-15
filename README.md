@@ -95,8 +95,16 @@ Open `http://localhost:5173` in your browser. Vite proxies `/api/*` requests to 
 
 ## Cloud Deployment
 
-### Option A: Railway Full-Stack + Managed PostgreSQL (`Dockerfile` + `railway.toml`)
-The root [Dockerfile](Dockerfile) builds the React frontend (`frontend/dist`) and serves both the FastAPI REST API (`/api/*`, `/docs`) and the React SPA from a single production container alongside a Railway PostgreSQL database (`DATABASE_URL` auto-injected).
+### Option A: Two-Service Railway Deployment + Managed PostgreSQL (Recommended)
+Deploy directly from GitHub (`RSrivarshan-140/customer360-ai`) using two separate Railway services and a Railway PostgreSQL database:
+1. **PostgreSQL Service**: Provision PostgreSQL in the Railway project (`DATABASE_URL` exposed as `${{Postgres.DATABASE_URL}}`).
+2. **Backend Service** (Root Directory: `backend`, builds [backend/Dockerfile](backend/Dockerfile) + [backend/railway.toml](backend/railway.toml)):
+   - Runs `python migrate.py && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}` with healthcheck `/api/health`.
+   - Attach a Railway Volume mounted at `/app/artifacts` for persistent ML model artifacts.
+   - Set env vars: `ENVIRONMENT=production`, `SECRET_KEY=<64-char-random-hex>`, `DATABASE_URL=${{Postgres.DATABASE_URL}}`, `CORS_ORIGINS=https://<frontend-domain>.up.railway.app`, `ARTIFACTS_DIR=/app/artifacts`, `SAMPLE_DATA_DIR=/app/sample_data`.
+3. **Frontend Service** (Root Directory: `frontend`, builds [frontend/Dockerfile](frontend/Dockerfile) + [frontend/railway.toml](frontend/railway.toml)):
+   - Serves React SPA via Nginx with `/healthz` healthcheck.
+   - Set env var: `VITE_API_BASE_URL=https://<backend-domain>.up.railway.app`.
 
 ### Option B: Split Deployment (Vercel Frontend + Render/Railway Backend)
 - **Frontend (Vercel)**: Set root directory to `frontend`, build command `npm run build`, output `dist`, and environment variable `VITE_API_BASE_URL=https://<your-backend-domain>`. [frontend/vercel.json](frontend/vercel.json) handles React Router SPA rewrites.
