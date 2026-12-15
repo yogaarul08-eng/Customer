@@ -1,5 +1,6 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+import axios from 'axios';
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
 const TOKEN_KEY = 'c360_access_token';
 
 export function getStoredToken() {
@@ -14,133 +15,145 @@ export function setStoredToken(token) {
   }
 }
 
-async function request(path, { method = 'GET', body, headers = {}, isFormData = false } = {}) {
+export const httpClient = axios.create({
+  baseURL: API_BASE,
+  timeout: 120000,
+});
+
+httpClient.interceptors.request.use((config) => {
   const token = getStoredToken();
-  const reqHeaders = { ...headers };
   if (token) {
-    reqHeaders.Authorization = `Bearer ${token}`;
+    config.headers = config.headers || {};
+    config.headers.Authorization = `Bearer ${token}`;
   }
-  if (!isFormData && body !== undefined) {
-    reqHeaders['Content-Type'] = 'application/json';
-  }
+  return config;
+});
 
-  const res = await fetch(`${API_BASE}${path}`, {
-    method,
-    headers: reqHeaders,
-    body: isFormData ? body : body !== undefined ? JSON.stringify(body) : undefined,
+httpClient.interceptors.response.use(
+  (response) => response.data,
+  (error) => {
+    const detail =
+      error?.response?.data?.detail ||
+      error?.response?.data?.message ||
+      error?.message ||
+      'Request failed';
+    const wrapped = new Error(typeof detail === 'string' ? detail : JSON.stringify(detail));
+    wrapped.status = error?.response?.status;
+    return Promise.reject(wrapped);
+  }
+);
+
+async function downloadBlob(url, filename) {
+  const token = getStoredToken();
+  const res = await axios.get(`${API_BASE}${url}`, {
+    responseType: 'blob',
+    timeout: 120000,
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
   });
-
-  if (res.status === 204) {
-    return null;
-  }
-
-  const contentType = res.headers.get('content-type') || '';
-  const data = contentType.includes('application/json') ? await res.json() : await res.text();
-
-  if (!res.ok) {
-    const message =
-      (typeof data === 'object' && data !== null && (data.detail || data.message)) ||
-      (typeof data === 'string' && data) ||
-      `Request failed (${res.status})`;
-    const error = new Error(typeof message === 'string' ? message : JSON.stringify(message));
-    error.status = res.status;
-    throw error;
-  }
-
-  return data;
+  const blobUrl = URL.createObjectURL(res.data);
+  const a = document.createElement('a');
+  a.href = blobUrl;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(blobUrl);
 }
 
 export const api = {
-  health: () => request('/api/health'),
+  health: () => httpClient.get('/api/health'),
 
   auth: {
-    register: (payload) => request('/api/auth/register', { method: 'POST', body: payload }),
-    login: (payload) => request('/api/auth/login', { method: 'POST', body: payload }),
-    me: () => request('/api/auth/me'),
+    register: (payload) => httpClient.post('/api/auth/register', payload),
+    login: (payload) => httpClient.post('/api/auth/login', payload),
+    me: () => httpClient.get('/api/auth/me'),
   },
 
   datasets: {
-    list: () => request('/api/datasets'),
-    get: (id) => request(`/api/datasets/${id}`),
+    list: () => httpClient.get('/api/datasets'),
+    get: (id) => httpClient.get(`/api/datasets/${id}`),
     upload: (formData) =>
-      request('/api/datasets/upload', { method: 'POST', body: formData, isFormData: true }),
+      httpClient.post('/api/datasets/upload', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      }),
     loadSample: (sampleKey) =>
-      request('/api/datasets/load-sample', { method: 'POST', body: { sample_key: sampleKey } }),
+      httpClient.post('/api/datasets/load-sample', { sample_key: sampleKey }),
     preview: (id, { limit = 25, cleaned = false } = {}) =>
-      request(`/api/datasets/${id}/preview?limit=${limit}&cleaned=${cleaned}`),
-    clean: (id, payload) =>
-      request(`/api/datasets/${id}/clean`, { method: 'POST', body: payload }),
-    remove: (id) => request(`/api/datasets/${id}`, { method: 'DELETE' }),
+      httpClient.get(`/api/datasets/${id}/preview`, { params: { limit, cleaned } }),
+    clean: (id, payload) => httpClient.post(`/api/datasets/${id}/clean`, payload),
+    updateSchema: (id, payload) => httpClient.patch(`/api/datasets/${id}/schema`, payload),
+    remove: (id) => httpClient.delete(`/api/datasets/${id}`),
   },
 
   ml: {
-    train: (datasetId, payload) =>
-      request(`/api/ml/datasets/${datasetId}/train`, { method: 'POST', body: payload }),
-    listModels: (datasetId) => request(`/api/ml/datasets/${datasetId}/models`),
+    train: (datasetId, payload) => httpClient.post(`/api/ml/datasets/${datasetId}/train`, payload),
+    listModels: (datasetId, includeHistory = false) =>
+      httpClient.get(`/api/ml/datasets/${datasetId}/models`, {
+        params: { include_history: includeHistory },
+      }),
     segment: (datasetId, payload) =>
-      request(`/api/ml/datasets/${datasetId}/segment`, { method: 'POST', body: payload }),
-    getSegments: (datasetId) => request(`/api/ml/datasets/${datasetId}/segments`),
-    getDrift: (datasetId, compareDatasetId) => {
-      const qs = compareDatasetId ? `?compare_dataset_id=${compareDatasetId}` : '';
-      return request(`/api/ml/datasets/${datasetId}/drift${qs}`);
-    },
+      httpClient.post(`/api/ml/datasets/${datasetId}/segment`, payload),
+    getSegments: (datasetId) => httpClient.get(`/api/ml/datasets/${datasetId}/segments`),
+    getDrift: (datasetId, compareDatasetId) =>
+      httpClient.get(`/api/ml/datasets/${datasetId}/drift`, {
+        params: compareDatasetId ? { compare_dataset_id: compareDatasetId } : {},
+      }),
+    getMonitoring: (datasetId, compareDatasetId) =>
+      httpClient.get(`/api/ml/datasets/${datasetId}/monitoring`, {
+        params: compareDatasetId ? { compare_dataset_id: compareDatasetId } : {},
+      }),
   },
 
   predictions: {
-    runBatch: (datasetId, modelRunId = null) =>
-      request(`/api/predictions/datasets/${datasetId}/batch`, {
-        method: 'POST',
-        body: { model_run_id: modelRunId },
+    runBatch: (datasetId, modelRunId = null, riskThresholds = null) =>
+      httpClient.post(`/api/predictions/datasets/${datasetId}/batch`, {
+        model_run_id: modelRunId,
+        risk_thresholds: riskThresholds,
       }),
-    runSingle: (payload) => request('/api/predictions/single', { method: 'POST', body: payload }),
-    list: (datasetId, { riskTier = 'All', search = '', limit = 50, offset = 0 } = {}) => {
-      const params = new URLSearchParams({
-        risk_tier: riskTier,
-        limit: String(limit),
-        offset: String(offset),
-      });
-      if (search.trim()) params.set('search', search.trim());
-      return request(`/api/predictions/datasets/${datasetId}?${params.toString()}`);
-    },
-    getDetail: (predictionId) => request(`/api/predictions/${predictionId}`),
-    listRetentionActions: (datasetId, { status = 'All', priority = 'All', limit = 150 } = {}) => {
-      const params = new URLSearchParams({
-        status,
-        priority,
-        limit: String(limit),
-      });
-      return request(`/api/predictions/datasets/${datasetId}/retention-actions?${params.toString()}`);
-    },
+    runSingle: (payload) => httpClient.post('/api/predictions/single', payload),
+    list: (datasetId, { riskTier = 'All', search = '', limit = 50, offset = 0 } = {}) =>
+      httpClient.get(`/api/predictions/datasets/${datasetId}`, {
+        params: {
+          risk_tier: riskTier,
+          limit,
+          offset,
+          ...(search.trim() ? { search: search.trim() } : {}),
+        },
+      }),
+    getDetail: (predictionId) => httpClient.get(`/api/predictions/${predictionId}`),
+    listRetentionActions: (datasetId, { status = 'All', priority = 'All', limit = 150 } = {}) =>
+      httpClient.get(`/api/predictions/datasets/${datasetId}/retention-actions`, {
+        params: { status, priority, limit },
+      }),
     updateRetentionStatus: (actionId, status) =>
-      request(`/api/predictions/retention-actions/${actionId}`, {
-        method: 'PATCH',
-        body: { status },
-      }),
+      httpClient.patch(`/api/predictions/retention-actions/${actionId}`, { status }),
   },
 
   analytics: {
-    getDashboard: (datasetId) => request(`/api/analytics/datasets/${datasetId}/dashboard`),
+    getDashboard: (datasetId) => httpClient.get(`/api/analytics/datasets/${datasetId}/dashboard`),
   },
 
   reports: {
-    getExecutiveSummary: (datasetId) => request(`/api/reports/datasets/${datasetId}/summary`),
-    downloadCsv: async (datasetId) => {
-      const token = getStoredToken();
-      const res = await fetch(`${API_BASE}/api/reports/datasets/${datasetId}/export-csv`, {
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      });
-      if (!res.ok) {
-        throw new Error(`Export failed (${res.status})`);
-      }
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `customer360_predictions_dataset_${datasetId}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    },
+    getExecutiveSummary: (datasetId) => httpClient.get(`/api/reports/datasets/${datasetId}/summary`),
+    downloadCsv: (datasetId) =>
+      downloadBlob(
+        `/api/reports/datasets/${datasetId}/export-csv`,
+        `customer360_predictions_dataset_${datasetId}.csv`
+      ),
+    downloadExcel: (datasetId) =>
+      downloadBlob(
+        `/api/reports/datasets/${datasetId}/export-excel`,
+        `customer360_report_dataset_${datasetId}.xlsx`
+      ),
+    downloadPdf: (datasetId) =>
+      downloadBlob(
+        `/api/reports/datasets/${datasetId}/export-pdf`,
+        `customer360_executive_report_${datasetId}.pdf`
+      ),
+    downloadCustomerPdf: (datasetId, predictionId, customerId = 'customer') =>
+      downloadBlob(
+        `/api/reports/datasets/${datasetId}/customers/${predictionId}/pdf`,
+        `customer360_customer_${customerId}.pdf`
+      ),
   },
 };

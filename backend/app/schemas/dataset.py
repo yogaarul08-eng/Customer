@@ -30,3 +30,9 @@ class DatasetSummaryResponse(BaseModel):
 
 class LoadSampleRequest(BaseModel):
     sample_key: str = Field(default="telco", pattern="^(telco|saas)$")
+
+
+class UpdateDatasetSchemaRequest(BaseModel):
+    target_column: str = Field(..., min_length=1, max_length=120)
+    id_column: str | None = Field(default=None, max_length=120)
+    excluded_features: list[str] = Field(default_factory=list)

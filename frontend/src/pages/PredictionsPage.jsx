@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
+  Download,
   Play,
   Search,
   ShieldAlert,
@@ -30,8 +31,9 @@ export default function PredictionsPage({ activeDataset, onNavigate }) {
   const [simLoading, setSimLoading] = useState(false);
   const [simResult, setSimResult] = useState(null);
 
-  // Detail modal
+  // Detail modal & configurable risk thresholds
   const [inspectedPred, setInspectedPred] = useState(null);
+  const [thresholds, setThresholds] = useState({ critical_min: 0.75, high_min: 0.55, medium_min: 0.35 });
   const [error, setError] = useState('');
 
   // Build sensible defaults from dataset profile_json
@@ -90,7 +92,7 @@ export default function PredictionsPage({ activeDataset, onNavigate }) {
     setBatchRunning(true);
     try {
       const modelId = selectedModelId ? Number(selectedModelId) : null;
-      const summary = await api.predictions.runBatch(activeDataset.id, modelId);
+      const summary = await api.predictions.runBatch(activeDataset.id, modelId, thresholds);
       setBatchSummary(summary);
       await loadModelsAndPredictions();
     } catch (err) {
@@ -111,6 +113,7 @@ export default function PredictionsPage({ activeDataset, onNavigate }) {
         external_customer_id: simCustomerId.trim() || 'SIM-9001',
         features: simFeatures,
         save_record: saveSimRecord,
+        risk_thresholds: thresholds,
       });
       setSimResult(res);
       if (saveSimRecord) {
@@ -196,6 +199,55 @@ export default function PredictionsPage({ activeDataset, onNavigate }) {
                   {batchRunning ? 'Scoring & Computing SHAP...' : 'Score Full Dataset'}
                 </button>
               </div>
+            </div>
+
+            {/* Configurable Risk Tier Thresholds */}
+            <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
+              <span className="font-semibold text-slate-600 dark:text-slate-400">
+                Configurable Risk Thresholds:
+              </span>
+              <label className="flex items-center gap-1.5">
+                <span className="text-rose-600 dark:text-rose-400 font-semibold">Critical ≥</span>
+                <input
+                  type="number"
+                  step="0.05"
+                  min="0.4"
+                  max="0.95"
+                  value={thresholds.critical_min}
+                  onChange={(e) =>
+                    setThresholds((t) => ({ ...t, critical_min: Number(e.target.value) }))
+                  }
+                  className="saas-input w-20 py-1 text-xs font-mono"
+                />
+              </label>
+              <label className="flex items-center gap-1.5">
+                <span className="text-amber-600 dark:text-amber-400 font-semibold">High ≥</span>
+                <input
+                  type="number"
+                  step="0.05"
+                  min="0.2"
+                  max="0.9"
+                  value={thresholds.high_min}
+                  onChange={(e) =>
+                    setThresholds((t) => ({ ...t, high_min: Number(e.target.value) }))
+                  }
+                  className="saas-input w-20 py-1 text-xs font-mono"
+                />
+              </label>
+              <label className="flex items-center gap-1.5">
+                <span className="text-sky-600 dark:text-sky-400 font-semibold">Medium ≥</span>
+                <input
+                  type="number"
+                  step="0.05"
+                  min="0.05"
+                  max="0.75"
+                  value={thresholds.medium_min}
+                  onChange={(e) =>
+                    setThresholds((t) => ({ ...t, medium_min: Number(e.target.value) }))
+                  }
+                  className="saas-input w-20 py-1 text-xs font-mono"
+                />
+              </label>
             </div>
 
             {batchSummary && (
@@ -496,13 +548,29 @@ export default function PredictionsPage({ activeDataset, onNavigate }) {
                   {inspectedPred.revenue_at_risk.toLocaleString()}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setInspectedPred(null)}
-                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
-              >
-                <X className="w-5 h-5" />
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    api.reports.downloadCustomerPdf(
+                      activeDataset.id,
+                      inspectedPred.id,
+                      inspectedPred.external_customer_id
+                    )
+                  }
+                  className="saas-btn-secondary py-1.5 text-xs"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  Customer PDF
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setInspectedPred(null)}
+                  className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
             <p className="text-sm text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-950/60 p-3.5 rounded-lg">

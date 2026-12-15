@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user, get_owned_dataset
@@ -8,7 +8,7 @@ from app.core.database import get_db
 from app.ml.monitoring import compute_psi_drift
 from app.ml.segmentation import run_customer_segmentation
 from app.ml.trainer import train_and_evaluate_models
-from app.models.entities import CustomerRecord, MLModelRun, User
+from app.models.entities import CustomerRecord, MLModelRun, Prediction, User
 from app.schemas.ml import MLModelRunResponse, SegmentationRequest, TrainModelsRequest
 
 router = APIRouter(prefix="/api/ml", tags=["Machine Learning & Segmentation"])
@@ -40,6 +40,12 @@ def train_models_endpoint(
     _, raw_dicts = _get_dataset_records_dicts(db, dataset.id, prefer_cleaned=False)
 
     settings = get_settings()
+    current_max_ver = db.scalar(
+        select(func.max(MLModelRun.version)).where(MLModelRun.dataset_id == dataset.id)
+    ) or 0
+    next_version = int(current_max_ver) + 1
+    excluded_features = dataset.schema_json.get("excluded_features", [])
+
     try:
         results = train_and_evaluate_models(
             records=raw_dicts,
@@ -50,12 +56,17 @@ def train_models_endpoint(
             model_names=payload.model_names,
             calibration_method=payload.calibration_method,
             test_size=payload.test_size,
+            excluded_features=excluded_features,
+            hyperparameters=payload.hyperparameters,
+            version=next_version,
         )
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
 
-    # Clear prior runs for this dataset so comparisons & active best model stay clean
-    db.query(MLModelRun).filter(MLModelRun.dataset_id == dataset.id).delete()
+    # Archive previous versions instead of deleting history so monitoring tracks model lineage
+    db.query(MLModelRun).filter(MLModelRun.dataset_id == dataset.id).update(
+        {"is_active": False, "is_best": False}
+    )
     db.flush()
 
     runs: list[MLModelRun] = []
@@ -64,11 +75,14 @@ def train_models_endpoint(
             dataset_id=dataset.id,
             model_name=res["model_name"],
             display_name=res["display_name"],
+            version=next_version,
+            is_active=True,
             is_best=res["is_best"],
             is_calibrated=res["is_calibrated"],
             calibration_method=res["calibration_method"],
             artifact_path=res["artifact_path"],
             feature_names_json=res["feature_names"],
+            hyperparameters_json=res["hyperparameters"],
             metrics_json=res["metrics"],
             global_shap_json=res["global_shap"],
             reference_stats_json=res["reference_stats"],
@@ -87,14 +101,16 @@ def train_models_endpoint(
 @router.get("/datasets/{dataset_id}/models", response_model=list[MLModelRunResponse])
 def list_dataset_models(
     dataset_id: int,
+    include_history: bool = Query(default=False),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
     dataset = get_owned_dataset(dataset_id, db, current_user)
+    query = select(MLModelRun).where(MLModelRun.dataset_id == dataset.id)
+    if not include_history:
+        query = query.where(MLModelRun.is_active.is_(True))
     runs = db.scalars(
-        select(MLModelRun)
-        .where(MLModelRun.dataset_id == dataset.id)
-        .order_by(MLModelRun.is_best.desc(), MLModelRun.id.asc())
+        query.order_by(MLModelRun.version.desc(), MLModelRun.is_best.desc(), MLModelRun.id.asc())
     ).all()
     return [MLModelRunResponse.model_validate(r) for r in runs]
 
@@ -236,11 +252,17 @@ def get_drift_monitoring(
     base_dataset = get_owned_dataset(dataset_id, db, current_user)
     best_model = db.scalar(
         select(MLModelRun)
-        .where(MLModelRun.dataset_id == base_dataset.id, MLModelRun.is_best.is_(True))
+        .where(
+            MLModelRun.dataset_id == base_dataset.id,
+            MLModelRun.is_active.is_(True),
+            MLModelRun.is_best.is_(True),
+        )
     )
     if not best_model:
         best_model = db.scalar(
-            select(MLModelRun).where(MLModelRun.dataset_id == base_dataset.id)
+            select(MLModelRun)
+            .where(MLModelRun.dataset_id == base_dataset.id)
+            .order_by(MLModelRun.version.desc(), MLModelRun.is_best.desc())
         )
     if not best_model:
         raise HTTPException(
@@ -258,4 +280,79 @@ def get_drift_monitoring(
         "compared_dataset_name": target_ds.name,
         "model_name": best_model.display_name,
         **drift,
+    }
+
+
+@router.get("/datasets/{dataset_id}/monitoring")
+def get_model_monitoring_summary(
+    dataset_id: int,
+    compare_dataset_id: int | None = Query(default=None),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    dataset = get_owned_dataset(dataset_id, db, current_user)
+    all_runs = db.scalars(
+        select(MLModelRun)
+        .where(MLModelRun.dataset_id == dataset.id)
+        .order_by(MLModelRun.version.desc(), MLModelRun.is_best.desc(), MLModelRun.id.asc())
+    ).all()
+    preds = db.scalars(
+        select(Prediction).where(Prediction.dataset_id == dataset.id)
+    ).all()
+
+    active_best = next((r for r in all_runs if r.is_active and r.is_best), all_runs[0] if all_runs else None)
+    target_ds = get_owned_dataset(compare_dataset_id, db, current_user) if compare_dataset_id else dataset
+    _, target_dicts = _get_dataset_records_dicts(db, target_ds.id, prefer_cleaned=True)
+
+    drift = (
+        compute_psi_drift(active_best.reference_stats_json, target_dicts)
+        if active_best
+        else {"overall_status": "No Model Trained", "mean_psi": 0.0, "features": []}
+    )
+
+    retraining_status = "Up to Date"
+    if not all_runs:
+        retraining_status = "Initial Training Required"
+    elif drift.get("overall_status") == "Significant Drift":
+        retraining_status = "Retraining Recommended (Feature Drift >= 0.25)"
+    elif drift.get("overall_status") == "Moderate Shift":
+        retraining_status = "Monitor Closely (Moderate Feature Shift)"
+
+    preds_by_run: dict[int, int] = {}
+    for p in preds:
+        preds_by_run[p.model_run_id] = preds_by_run.get(p.model_run_id, 0) + 1
+
+    return {
+        "dataset_id": dataset.id,
+        "retraining_status": retraining_status,
+        "total_predictions_logged": len(preds),
+        "live_outcome_metrics_status": {
+            "available": False,
+            "reason": "Post-deployment actual churn outcomes have not been ingested yet; live production precision/recall/calibration drift cannot be measured until confirmed outcomes are recorded.",
+        },
+        "drift": {
+            "compared_dataset_id": target_ds.id,
+            "compared_dataset_name": target_ds.name,
+            **drift,
+        },
+        "model_versions": [
+            {
+                "id": r.id,
+                "version": r.version,
+                "model_name": r.model_name,
+                "display_name": r.display_name,
+                "is_active": r.is_active,
+                "is_best": r.is_best,
+                "calibration_method": r.calibration_method,
+                "roc_auc": r.metrics_json.get("roc_auc"),
+                "f1_score": r.metrics_json.get("f1_score"),
+                "precision": r.metrics_json.get("precision"),
+                "recall": r.metrics_json.get("recall"),
+                "brier_score": r.metrics_json.get("brier_score"),
+                "predictions_served": preds_by_run.get(r.id, 0),
+                "hyperparameters": r.hyperparameters_json,
+                "trained_at": r.created_at,
+            }
+            for r in all_runs
+        ],
     }

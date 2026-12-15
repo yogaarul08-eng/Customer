@@ -34,10 +34,18 @@ def _resolve_model_run(db: Session, dataset_id: int, model_run_id: int | None) -
         return run
 
     run = db.scalar(
-        select(MLModelRun).where(MLModelRun.dataset_id == dataset_id, MLModelRun.is_best.is_(True))
+        select(MLModelRun).where(
+            MLModelRun.dataset_id == dataset_id,
+            MLModelRun.is_active.is_(True),
+            MLModelRun.is_best.is_(True),
+        )
     )
     if not run:
-        run = db.scalar(select(MLModelRun).where(MLModelRun.dataset_id == dataset_id))
+        run = db.scalar(
+            select(MLModelRun)
+            .where(MLModelRun.dataset_id == dataset_id)
+            .order_by(MLModelRun.version.desc(), MLModelRun.is_best.desc())
+        )
     if not run:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -156,6 +164,7 @@ def run_batch_predictions(
     ).delete()
     db.flush()
 
+    thresholds = payload.risk_thresholds.model_dump() if payload.risk_thresholds else None
     is_sample = dataset.source_type == "sample"
     pred_objs: list[Prediction] = []
     pending_actions: list[tuple[Prediction, list[dict[str, Any]]]] = []
@@ -163,7 +172,7 @@ def run_batch_predictions(
     for rec, feat_dict, prob, shap_exp in zip(records, raw_dicts, probs, shap_explanations):
         prob_val = round(float(prob), 4)
         pred_label = int(prob_val >= 0.5)
-        risk_tier = classify_risk_tier(prob_val)
+        risk_tier = classify_risk_tier(prob_val, thresholds)
         clv_info = estimate_clv_and_risk(feat_dict, prob_val)
 
         pred = Prediction(
@@ -248,7 +257,8 @@ def run_single_prediction(
     prob = float(bundle["calibrated_model"].predict_proba(X_inf)[:, 1][0])
     prob_val = round(prob, 4)
     pred_label = int(prob_val >= 0.5)
-    risk_tier = classify_risk_tier(prob_val)
+    thresholds = payload.risk_thresholds.model_dump() if payload.risk_thresholds else None
+    risk_tier = classify_risk_tier(prob_val, thresholds)
     clv_info = estimate_clv_and_risk(payload.features, prob_val)
 
     # Provide background rows from dataset so SHAP LinearExplainer has realistic baseline

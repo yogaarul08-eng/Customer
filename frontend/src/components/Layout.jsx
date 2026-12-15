@@ -1,7 +1,7 @@
 import { useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
 import {
   Activity,
-  BarChart3,
   BrainCircuit,
   ChevronLeft,
   ChevronRight,
@@ -27,36 +27,34 @@ import { DataOriginBadge } from './ui/Common';
 export const NAV_SECTIONS = [
   {
     title: 'Overview',
-    items: [{ id: 'dashboard', label: 'Analytics Dashboard', icon: LayoutDashboard }],
+    items: [{ id: 'dashboard', path: '/dashboard', label: 'Analytics Dashboard', icon: LayoutDashboard }],
   },
   {
     title: 'Data Pipeline',
-    items: [{ id: 'data', label: 'Upload & Cleaning', icon: Database }],
+    items: [{ id: 'data', path: '/data', label: 'Upload & Cleaning', icon: Database }],
   },
   {
     title: 'Machine Learning',
     items: [
-      { id: 'models', label: 'Model Lab & Metrics', icon: BrainCircuit },
-      { id: 'predictions', label: 'Churn Prediction & Risk', icon: ShieldAlert },
+      { id: 'models', path: '/models', label: 'Model Lab & Metrics', icon: BrainCircuit },
+      { id: 'predictions', path: '/predictions', label: 'Churn Prediction & Risk', icon: ShieldAlert },
     ],
   },
   {
     title: 'Customer Intelligence',
     items: [
-      { id: 'segments', label: 'Customer Segmentation', icon: Users },
-      { id: 'explainability', label: 'Explainable AI & CLV', icon: Sparkles },
-      { id: 'retention', label: 'Retention Playbooks', icon: HeartHandshake },
+      { id: 'segments', path: '/segments', label: 'Customer Segmentation', icon: Users },
+      { id: 'explainability', path: '/explainability', label: 'Explainable AI & CLV', icon: Sparkles },
+      { id: 'retention', path: '/retention', label: 'Retention Playbooks', icon: HeartHandshake },
     ],
   },
   {
     title: 'Governance & Reports',
-    items: [{ id: 'reports', label: 'Reports & Drift Monitor', icon: FileSpreadsheet }],
+    items: [{ id: 'reports', path: '/reports', label: 'Reports & Drift Monitor', icon: FileSpreadsheet }],
   },
 ];
 
 export default function Layout({
-  activeView,
-  onSelectView,
   datasets,
   activeDataset,
   onSelectDataset,
@@ -64,6 +62,7 @@ export default function Layout({
 }) {
   const { user, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
+  const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -115,25 +114,23 @@ export default function Layout({
             <div className="space-y-1">
               {section.items.map((item) => {
                 const Icon = item.icon;
-                const active = activeView === item.id;
                 return (
-                  <button
+                  <NavLink
                     key={item.id}
-                    type="button"
-                    onClick={() => {
-                      onSelectView(item.id);
-                      setMobileOpen(false);
-                    }}
+                    to={item.path}
+                    onClick={() => setMobileOpen(false)}
                     title={collapsed ? item.label : undefined}
-                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
-                      active
-                        ? 'bg-brand-50 text-brand-700 dark:bg-brand-950/70 dark:text-brand-300 font-semibold'
-                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-100'
-                    }`}
+                    className={({ isActive }) =>
+                      `w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${
+                        isActive
+                          ? 'bg-brand-50 text-brand-700 dark:bg-brand-950/70 dark:text-brand-300 font-semibold'
+                          : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-slate-100'
+                      }`
+                    }
                   >
                     <Icon className="w-4 h-4 shrink-0" />
                     {!collapsed && <span className="truncate">{item.label}</span>}
-                  </button>
+                  </NavLink>
                 );
               })}
             </div>
@@ -258,7 +255,7 @@ export default function Layout({
         </header>
 
         <main
-          key={`${activeView}-${activeDataset?.id || 'none'}`}
+          key={`${location.pathname}-${activeDataset?.id || 'none'}`}
           className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto animate-fade-in-up"
         >
           {children}

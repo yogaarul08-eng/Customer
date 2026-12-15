@@ -3,12 +3,18 @@ from __future__ import annotations
 from typing import Any
 
 
-def classify_risk_tier(churn_probability: float) -> str:
-    if churn_probability >= 0.75:
+def classify_risk_tier(
+    churn_probability: float,
+    thresholds: dict[str, float] | None = None,
+) -> str:
+    crit = float((thresholds or {}).get("critical_min", 0.75))
+    high = float((thresholds or {}).get("high_min", 0.55))
+    med = float((thresholds or {}).get("medium_min", 0.35))
+    if churn_probability >= crit:
         return "Critical"
-    if churn_probability >= 0.55:
+    if churn_probability >= high:
         return "High"
-    if churn_probability >= 0.35:
+    if churn_probability >= med:
         return "Medium"
     return "Low"
 

@@ -10,8 +10,11 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
     DATABASE_URL: str = "sqlite:///./customer360.db"
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
+    CORS_ORIGIN_REGEX: str = ""
     ARTIFACTS_DIR: str = "./artifacts"
     SAMPLE_DATA_DIR: str = "../sample_data"
+    STATIC_DIR: str = "../frontend/dist"
+    MAX_UPLOAD_MB: int = 25
 
     model_config = SettingsConfigDict(
         env_file=".env",

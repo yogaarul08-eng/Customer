@@ -18,6 +18,13 @@ export default function ModelLabPage({ activeDataset, onNavigate }) {
   const [selectedModels, setSelectedModels] = useState(AVAILABLE_MODELS.map((m) => m.key));
   const [calibration, setCalibration] = useState('sigmoid');
   const [testSize, setTestSize] = useState(0.2);
+  const [showHp, setShowHp] = useState(false);
+  const [hyperparams, setHyperparams] = useState({
+    logistic_regression: { C: 1.0 },
+    random_forest: { n_estimators: 160, max_depth: 10 },
+    gradient_boosting: { n_estimators: 140, learning_rate: 0.06, max_depth: 4 },
+    xgboost: { n_estimators: 160, learning_rate: 0.06, max_depth: 4 },
+  });
   const [training, setTraining] = useState(false);
   const [loading, setLoading] = useState(false);
   const [activeModelId, setActiveModelId] = useState(null);
@@ -59,6 +66,7 @@ export default function ModelLabPage({ activeDataset, onNavigate }) {
         model_names: selectedModels,
         calibration_method: calibration,
         test_size: testSize,
+        hyperparameters: hyperparams,
       });
       setModels(trained);
       const best = trained.find((m) => m.is_best) || trained[0];
@@ -184,6 +192,148 @@ export default function ModelLabPage({ activeDataset, onNavigate }) {
           </div>
         </div>
 
+        {/* Hyperparameter Configuration Drawer */}
+        <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+          <button
+            type="button"
+            onClick={() => setShowHp((v) => !v)}
+            className="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline"
+          >
+            {showHp ? 'Hide Hyperparameter Controls ▲' : 'Configure Model Hyperparameters ▼'}
+          </button>
+          {showHp && (
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
+                <p className="font-semibold">Logistic Regression</p>
+                <label className="block text-slate-500">
+                  Inverse Reg (C)
+                  <input
+                    type="number"
+                    step="0.1"
+                    min="0.05"
+                    max="50"
+                    value={hyperparams.logistic_regression.C}
+                    onChange={(e) =>
+                      setHyperparams((h) => ({
+                        ...h,
+                        logistic_regression: { C: Number(e.target.value) },
+                      }))
+                    }
+                    className="saas-input mt-1 py-1 text-xs"
+                  />
+                </label>
+              </div>
+              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
+                <p className="font-semibold">Random Forest</p>
+                <label className="block text-slate-500">
+                  Trees (n_estimators)
+                  <input
+                    type="number"
+                    min="30"
+                    max="400"
+                    value={hyperparams.random_forest.n_estimators}
+                    onChange={(e) =>
+                      setHyperparams((h) => ({
+                        ...h,
+                        random_forest: { ...h.random_forest, n_estimators: Number(e.target.value) },
+                      }))
+                    }
+                    className="saas-input mt-1 py-1 text-xs"
+                  />
+                </label>
+                <label className="block text-slate-500">
+                  Max Depth
+                  <input
+                    type="number"
+                    min="2"
+                    max="25"
+                    value={hyperparams.random_forest.max_depth}
+                    onChange={(e) =>
+                      setHyperparams((h) => ({
+                        ...h,
+                        random_forest: { ...h.random_forest, max_depth: Number(e.target.value) },
+                      }))
+                    }
+                    className="saas-input mt-1 py-1 text-xs"
+                  />
+                </label>
+              </div>
+              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
+                <p className="font-semibold">Gradient Boosting</p>
+                <label className="block text-slate-500">
+                  Estimators
+                  <input
+                    type="number"
+                    min="30"
+                    max="350"
+                    value={hyperparams.gradient_boosting.n_estimators}
+                    onChange={(e) =>
+                      setHyperparams((h) => ({
+                        ...h,
+                        gradient_boosting: { ...h.gradient_boosting, n_estimators: Number(e.target.value) },
+                      }))
+                    }
+                    className="saas-input mt-1 py-1 text-xs"
+                  />
+                </label>
+                <label className="block text-slate-500">
+                  Learning Rate
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0.01"
+                    max="0.5"
+                    value={hyperparams.gradient_boosting.learning_rate}
+                    onChange={(e) =>
+                      setHyperparams((h) => ({
+                        ...h,
+                        gradient_boosting: { ...h.gradient_boosting, learning_rate: Number(e.target.value) },
+                      }))
+                    }
+                    className="saas-input mt-1 py-1 text-xs"
+                  />
+                </label>
+              </div>
+              <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
+                <p className="font-semibold">XGBoost Classifier</p>
+                <label className="block text-slate-500">
+                  Estimators
+                  <input
+                    type="number"
+                    min="30"
+                    max="400"
+                    value={hyperparams.xgboost.n_estimators}
+                    onChange={(e) =>
+                      setHyperparams((h) => ({
+                        ...h,
+                        xgboost: { ...h.xgboost, n_estimators: Number(e.target.value) },
+                      }))
+                    }
+                    className="saas-input mt-1 py-1 text-xs"
+                  />
+                </label>
+                <label className="block text-slate-500">
+                  Learning Rate
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0.01"
+                    max="0.5"
+                    value={hyperparams.xgboost.learning_rate}
+                    onChange={(e) =>
+                      setHyperparams((h) => ({
+                        ...h,
+                        xgboost: { ...h.xgboost, learning_rate: Number(e.target.value) },
+                      }))
+                    }
+                    className="saas-input mt-1 py-1 text-xs"
+                  />
+                </label>
+              </div>
+            </div>
+          )}
+        </div>
+
         {/* Anti-Leakage Verification Strip */}
         {leakageChecks && (
           <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
@@ -254,6 +404,9 @@ export default function ModelLabPage({ activeDataset, onNavigate }) {
                       >
                         <td className="py-3 pr-4 font-semibold flex items-center gap-2">
                           {m.display_name}
+                          <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">
+                            v{m.version || 1}
+                          </span>
                           {m.is_best && (
                             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
                               <Award className="w-3 h-3" />

@@ -43,17 +43,31 @@ export default function DataCleaningPage({
   const [preview, setPreview] = useState(null);
   const [showCleaned, setShowCleaned] = useState(false);
 
+  // Schema & Feature configurator + Delete confirmation modal
+  const [schemaCfg, setSchemaCfg] = useState({
+    target_column: '',
+    id_column: '',
+    excluded_features: [],
+  });
+  const [savingSchema, setSavingSchema] = useState(false);
+  const [confirmDeleteDs, setConfirmDeleteDs] = useState(null);
+
   useEffect(() => {
     if (!activeDataset?.id) {
       setPreview(null);
       return;
     }
+    setSchemaCfg({
+      target_column: activeDataset.target_column || '',
+      id_column: activeDataset.id_column || '',
+      excluded_features: activeDataset.schema_json?.excluded_features || [],
+    });
     setShowCleaned(Boolean(activeDataset.is_cleaned));
     api.datasets
       .preview(activeDataset.id, { limit: 20, cleaned: activeDataset.is_cleaned })
       .then(setPreview)
       .catch(() => {});
-  }, [activeDataset?.id, activeDataset?.is_cleaned]);
+  }, [activeDataset?.id, activeDataset?.is_cleaned, activeDataset?.target_column]);
 
   const togglePreviewMode = async (cleanedFlag) => {
     setShowCleaned(cleanedFlag);
@@ -136,10 +150,42 @@ export default function DataCleaningPage({
     setError('');
     try {
       await api.datasets.remove(dsId);
+      setConfirmDeleteDs(null);
       await onDatasetsChanged(null);
     } catch (err) {
       setError(err.message || 'Delete failed.');
     }
+  };
+
+  const handleSaveSchema = async () => {
+    if (!activeDataset) return;
+    setError('');
+    setSuccessMsg('');
+    setSavingSchema(true);
+    try {
+      const updated = await api.datasets.updateSchema(activeDataset.id, {
+        target_column: schemaCfg.target_column,
+        id_column: schemaCfg.id_column || null,
+        excluded_features: schemaCfg.excluded_features,
+      });
+      setSuccessMsg(
+        `Updated schema: target="${updated.target_column}", ID="${updated.id_column || 'none'}", excluded=${updated.schema_json?.excluded_features?.length || 0} columns.`
+      );
+      await onDatasetsChanged(updated.id);
+    } catch (err) {
+      setError(err.message || 'Failed to update dataset schema.');
+    } finally {
+      setSavingSchema(false);
+    }
+  };
+
+  const toggleExcludedCol = (colName) => {
+    setSchemaCfg((prev) => ({
+      ...prev,
+      excluded_features: prev.excluded_features.includes(colName)
+        ? prev.excluded_features.filter((c) => c !== colName)
+        : [...prev.excluded_features, colName],
+    }));
   };
 
   const profile = activeDataset?.profile_json || {};
@@ -382,7 +428,7 @@ export default function DataCleaningPage({
                       </button>
                       <button
                         type="button"
-                        onClick={() => handleDelete(ds.id)}
+                        onClick={() => setConfirmDeleteDs(ds)}
                         className="p-1 text-slate-400 hover:text-rose-600"
                         title="Delete dataset"
                       >
@@ -401,6 +447,93 @@ export default function DataCleaningPage({
       {activeDataset && (
         <>
           <DataOriginBanner dataset={activeDataset} />
+
+          {/* Active Dataset Schema & Feature Column Configurator */}
+          <div className="saas-card p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+                  Target, Identifier &amp; Feature Column Configuration
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Select the churn target column, customer ID column, and toggle which feature columns enter ML training.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={handleSaveSchema}
+                disabled={savingSchema}
+                className="saas-btn-secondary text-xs"
+              >
+                {savingSchema ? 'Saving Schema...' : 'Save Column Configuration'}
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
+                  Target Churn Column
+                </label>
+                <select
+                  value={schemaCfg.target_column}
+                  onChange={(e) => setSchemaCfg((s) => ({ ...s, target_column: e.target.value }))}
+                  className="saas-input text-xs font-mono"
+                >
+                  {(activeDataset.schema_json?.all_columns || []).map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
+                  Customer Identifier Column
+                </label>
+                <select
+                  value={schemaCfg.id_column}
+                  onChange={(e) => setSchemaCfg((s) => ({ ...s, id_column: e.target.value }))}
+                  className="saas-input text-xs font-mono"
+                >
+                  <option value="">None (Auto Row IDs)</option>
+                  {(activeDataset.schema_json?.all_columns || [])
+                    .filter((c) => c !== schemaCfg.target_column)
+                    .map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <span className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-2">
+                Feature Columns (click to include/exclude from ML training)
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {(activeDataset.schema_json?.all_columns || [])
+                  .filter((c) => c !== schemaCfg.target_column && c !== schemaCfg.id_column)
+                  .map((col) => {
+                    const excluded = schemaCfg.excluded_features.includes(col);
+                    return (
+                      <button
+                        key={col}
+                        type="button"
+                        onClick={() => toggleExcludedCol(col)}
+                        className={`px-2.5 py-1 rounded-md text-xs font-mono border transition ${
+                          excluded
+                            ? 'bg-slate-100 dark:bg-slate-800/60 border-slate-300 dark:border-slate-700 text-slate-400 line-through'
+                            : 'bg-brand-50 dark:bg-brand-950/60 border-brand-300 dark:border-brand-700 text-brand-700 dark:text-brand-300 font-semibold'
+                        }`}
+                      >
+                        {col}
+                      </button>
+                    );
+                  })}
+              </div>
+            </div>
+          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Cleaning Engine Controls */}
@@ -628,6 +761,35 @@ export default function DataCleaningPage({
             </div>
           </div>
         </>
+      )}
+      {confirmDeleteDs && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60">
+          <div className="saas-card w-full max-w-md p-6 space-y-4">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              Delete Dataset?
+            </h3>
+            <p className="text-sm text-slate-600 dark:text-slate-400">
+              Permanently remove <strong>{confirmDeleteDs.name}</strong> along with its trained models,
+              predictions, and retention playbooks? This cannot be undone.
+            </p>
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirmDeleteDs(null)}
+                className="saas-btn-secondary text-xs"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDelete(confirmDeleteDs.id)}
+                className="inline-flex items-center justify-center rounded-lg bg-rose-600 hover:bg-rose-700 px-4 py-2 text-xs font-semibold text-white"
+              >
+                Delete Permanently
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

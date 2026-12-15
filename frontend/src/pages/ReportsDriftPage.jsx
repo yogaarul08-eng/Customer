@@ -1,33 +1,44 @@
 import { useEffect, useState } from 'react';
-import { Activity, Download, FileJson, FileSpreadsheet, Radar } from 'lucide-react';
+import {
+  Activity,
+  AlertCircle,
+  Download,
+  FileJson,
+  FileSpreadsheet,
+  FileText,
+  History,
+  Radar,
+} from 'lucide-react';
 import { api } from '../services/api';
 import PlotlyChart from '../components/PlotlyChart';
 import { DataOriginBanner, EmptyDatasetState, RiskTierBadge } from '../components/ui/Common';
 
 export default function ReportsDriftPage({ datasets, activeDataset, onNavigate }) {
   const [report, setReport] = useState(null);
-  const [drift, setDrift] = useState(null);
+  const [monitoring, setMonitoring] = useState(null);
   const [compareDatasetId, setCompareDatasetId] = useState('');
   const [loading, setLoading] = useState(false);
-  const [exporting, setExporting] = useState(false);
+  const [exportingType, setExportingType] = useState('');
   const [error, setError] = useState('');
 
   useEffect(() => {
     if (!activeDataset?.id) {
       setReport(null);
-      setDrift(null);
+      setMonitoring(null);
       return;
     }
     setCompareDatasetId(String(activeDataset.id));
     setLoading(true);
     setError('');
-    api.reports
-      .getExecutiveSummary(activeDataset.id)
-      .then((res) => {
-        setReport(res);
-        setDrift(res.drift_monitoring);
+    Promise.all([
+      api.reports.getExecutiveSummary(activeDataset.id),
+      api.ml.getMonitoring(activeDataset.id),
+    ])
+      .then(([repRes, monRes]) => {
+        setReport(repRes);
+        setMonitoring(monRes);
       })
-      .catch((err) => setError(err.message || 'Failed to load executive report.'))
+      .catch((err) => setError(err.message || 'Failed to load executive report & monitoring.'))
       .finally(() => setLoading(false));
   }, [activeDataset?.id]);
 
@@ -39,22 +50,24 @@ export default function ReportsDriftPage({ datasets, activeDataset, onNavigate }
     setCompareDatasetId(targetId);
     setError('');
     try {
-      const res = await api.ml.getDrift(activeDataset.id, Number(targetId));
-      setDrift(res);
+      const monRes = await api.ml.getMonitoring(activeDataset.id, Number(targetId));
+      setMonitoring(monRes);
     } catch (err) {
       setError(err.message || 'Could not compute drift comparison.');
     }
   };
 
-  const handleExportCsv = async () => {
-    setExporting(true);
+  const handleExport = async (kind) => {
+    setExportingType(kind);
     setError('');
     try {
-      await api.reports.downloadCsv(activeDataset.id);
+      if (kind === 'csv') await api.reports.downloadCsv(activeDataset.id);
+      if (kind === 'excel') await api.reports.downloadExcel(activeDataset.id);
+      if (kind === 'pdf') await api.reports.downloadPdf(activeDataset.id);
     } catch (err) {
-      setError(err.message || 'CSV export failed.');
+      setError(err.message || `${kind.toUpperCase()} export failed.`);
     } finally {
-      setExporting(false);
+      setExportingType('');
     }
   };
 
@@ -71,6 +84,7 @@ export default function ReportsDriftPage({ datasets, activeDataset, onNavigate }
     URL.revokeObjectURL(url);
   };
 
+  const drift = monitoring?.drift || report?.drift_monitoring;
   const driftColor = (psi) => (psi >= 0.25 ? '#e11d48' : psi >= 0.1 ? '#f59e0b' : '#10b981');
 
   return (
@@ -78,21 +92,39 @@ export default function ReportsDriftPage({ datasets, activeDataset, onNavigate }
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Executive Reports &amp; PSI Drift Monitoring
+            Executive Reports, Exports &amp; Model Monitoring
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Export scored customer predictions, audit model stability via Population Stability Index (PSI), and review revenue exposure.
+            Export CSV, Excel (.xlsx), PDF, and JSON reports; audit model versions, retraining status, and PSI drift.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={handleExportCsv}
-            disabled={exporting}
+            onClick={() => handleExport('pdf')}
+            disabled={Boolean(exportingType)}
             className="saas-btn-primary"
           >
+            <FileText className="w-4 h-4" />
+            {exportingType === 'pdf' ? 'Building PDF...' : 'Executive PDF'}
+          </button>
+          <button
+            type="button"
+            onClick={() => handleExport('excel')}
+            disabled={Boolean(exportingType)}
+            className="saas-btn-secondary"
+          >
+            <FileSpreadsheet className="w-4 h-4" />
+            {exportingType === 'excel' ? 'Building Excel...' : 'Export Excel (.xlsx)'}
+          </button>
+          <button
+            type="button"
+            onClick={() => handleExport('csv')}
+            disabled={Boolean(exportingType)}
+            className="saas-btn-secondary"
+          >
             <Download className="w-4 h-4" />
-            {exporting ? 'Exporting CSV...' : 'Export Predictions CSV'}
+            {exportingType === 'csv' ? 'Exporting CSV...' : 'Export CSV'}
           </button>
           <button
             type="button"
@@ -101,7 +133,7 @@ export default function ReportsDriftPage({ datasets, activeDataset, onNavigate }
             className="saas-btn-secondary"
           >
             <FileJson className="w-4 h-4" />
-            Download Executive JSON
+            JSON
           </button>
         </div>
       </div>
@@ -137,13 +169,28 @@ export default function ReportsDriftPage({ datasets, activeDataset, onNavigate }
               </p>
             </div>
             <div className="saas-card p-4">
-              <span className="text-slate-500 uppercase font-semibold">Drift Status</span>
-              <p className="text-lg font-bold mt-1.5 flex items-center gap-1.5">
-                <Radar className="w-4 h-4 text-brand-500" />
-                {drift?.overall_status || 'N/A'}
+              <span className="text-slate-500 uppercase font-semibold">Retraining Status</span>
+              <p className="text-sm font-bold mt-2 flex items-center gap-1.5">
+                <Radar className="w-4 h-4 text-brand-500 shrink-0" />
+                <span>{monitoring?.retraining_status || drift?.overall_status || 'N/A'}</span>
               </p>
             </div>
           </div>
+
+          {/* Explicit Post-Deployment Outcome Data Notice */}
+          {monitoring?.live_outcome_metrics_status && !monitoring.live_outcome_metrics_status.available && (
+            <div className="saas-card p-4 border-l-4 border-l-amber-500 flex items-start gap-3 text-xs">
+              <AlertCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold text-slate-900 dark:text-white">
+                  Live Post-Deployment Outcome Metrics Unavailable
+                </p>
+                <p className="text-slate-600 dark:text-slate-400 mt-0.5">
+                  {monitoring.live_outcome_metrics_status.reason}
+                </p>
+              </div>
+            </div>
+          )}
 
           {/* Drift Monitoring Section */}
           <div className="saas-card p-6 space-y-4">
@@ -250,6 +297,64 @@ export default function ReportsDriftPage({ datasets, activeDataset, onNavigate }
               <div className="py-8 text-center text-sm text-slate-500">
                 Train a model first to establish a training reference distribution for PSI drift monitoring.
               </div>
+            )}
+          </div>
+
+          {/* Model Version History */}
+          <div className="saas-card p-6">
+            <h3 className="text-base font-semibold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+              <History className="w-4 h-4 text-brand-500" />
+              Model Version History &amp; Prediction Lineage ({monitoring?.model_versions?.length || 0} runs)
+            </h3>
+            {monitoring?.model_versions?.length > 0 ? (
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs text-left">
+                  <thead>
+                    <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 uppercase">
+                      <th className="py-2 pr-3">Version</th>
+                      <th className="py-2 pr-3">Model</th>
+                      <th className="py-2 pr-3">State</th>
+                      <th className="py-2 pr-3">ROC-AUC</th>
+                      <th className="py-2 pr-3">F1</th>
+                      <th className="py-2 pr-3">Brier</th>
+                      <th className="py-2 pr-3">Predictions Served</th>
+                      <th className="py-2">Trained At</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70">
+                    {monitoring.model_versions.map((mv) => (
+                      <tr key={mv.id}>
+                        <td className="py-2 pr-3 font-mono font-semibold">v{mv.version}</td>
+                        <td className="py-2 pr-3 font-semibold">{mv.display_name}</td>
+                        <td className="py-2 pr-3">
+                          {mv.is_best ? (
+                            <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 font-semibold">
+                              Active Best
+                            </span>
+                          ) : mv.is_active ? (
+                            <span className="px-2 py-0.5 rounded-full bg-brand-100 text-brand-800 dark:bg-brand-950/60 dark:text-brand-300 font-semibold">
+                              Active
+                            </span>
+                          ) : (
+                            <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                              Archived
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-2 pr-3 font-mono">{mv.roc_auc?.toFixed(4)}</td>
+                        <td className="py-2 pr-3 font-mono">{mv.f1_score?.toFixed(4)}</td>
+                        <td className="py-2 pr-3 font-mono">{mv.brier_score?.toFixed(4)}</td>
+                        <td className="py-2 pr-3 font-mono">{mv.predictions_served}</td>
+                        <td className="py-2 text-slate-500">
+                          {new Date(mv.trained_at).toLocaleString()}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className="text-sm text-slate-500 py-4 text-center">No model versions recorded yet.</p>
             )}
           </div>
 

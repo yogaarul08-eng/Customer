@@ -68,37 +68,65 @@ def _build_preprocessor(numeric_features: list[str], categorical_features: list[
     return ColumnTransformer(transformers=transformers, remainder="drop")
 
 
-def _build_estimator(model_name: str, pos_weight: float) -> Any:
+def _resolve_hyperparams(model_name: str, custom_hp: dict[str, Any] | None) -> dict[str, Any]:
+    hp = custom_hp or {}
     if model_name == "logistic_regression":
-        return LogisticRegression(max_iter=1000, class_weight="balanced", random_state=42)
+        c_val = min(max(float(hp.get("C", 1.0)), 0.01), 100.0)
+        return {"C": c_val, "max_iter": 1000, "class_weight": "balanced"}
+    if model_name == "random_forest":
+        n_est = min(max(int(hp.get("n_estimators", 160)), 30), 500)
+        depth = min(max(int(hp.get("max_depth", 10)), 2), 30)
+        return {"n_estimators": n_est, "max_depth": depth, "min_samples_leaf": 3}
+    if model_name == "gradient_boosting":
+        n_est = min(max(int(hp.get("n_estimators", 140)), 30), 400)
+        lr = min(max(float(hp.get("learning_rate", 0.06)), 0.01), 0.5)
+        depth = min(max(int(hp.get("max_depth", 4)), 2), 10)
+        return {"n_estimators": n_est, "learning_rate": lr, "max_depth": depth}
+    if model_name == "xgboost":
+        n_est = min(max(int(hp.get("n_estimators", 160)), 30), 500)
+        lr = min(max(float(hp.get("learning_rate", 0.06)), 0.01), 0.5)
+        depth = min(max(int(hp.get("max_depth", 4)), 2), 12)
+        return {"n_estimators": n_est, "learning_rate": lr, "max_depth": depth}
+    raise ValueError(f"Unknown model name: {model_name}")
+
+
+def _build_estimator(model_name: str, pos_weight: float, custom_hp: dict[str, Any] | None = None) -> tuple[Any, dict[str, Any]]:
+    resolved = _resolve_hyperparams(model_name, custom_hp)
+    if model_name == "logistic_regression":
+        return LogisticRegression(
+            C=resolved["C"],
+            max_iter=resolved["max_iter"],
+            class_weight="balanced",
+            random_state=42,
+        ), resolved
     if model_name == "random_forest":
         return RandomForestClassifier(
-            n_estimators=160,
-            max_depth=10,
-            min_samples_leaf=3,
+            n_estimators=resolved["n_estimators"],
+            max_depth=resolved["max_depth"],
+            min_samples_leaf=resolved["min_samples_leaf"],
             class_weight="balanced_subsample",
             random_state=42,
             n_jobs=-1,
-        )
+        ), resolved
     if model_name == "gradient_boosting":
         return GradientBoostingClassifier(
-            n_estimators=140,
-            learning_rate=0.06,
-            max_depth=4,
+            n_estimators=resolved["n_estimators"],
+            learning_rate=resolved["learning_rate"],
+            max_depth=resolved["max_depth"],
             random_state=42,
-        )
+        ), resolved
     if model_name == "xgboost":
         return XGBClassifier(
-            n_estimators=160,
-            learning_rate=0.06,
-            max_depth=4,
+            n_estimators=resolved["n_estimators"],
+            learning_rate=resolved["learning_rate"],
+            max_depth=resolved["max_depth"],
             subsample=0.85,
             colsample_bytree=0.85,
             scale_pos_weight=pos_weight,
             eval_metric="logloss",
             random_state=42,
             n_jobs=1,
-        )
+        ), resolved
     raise ValueError(f"Unknown model name: {model_name}")
 
 
@@ -129,6 +157,7 @@ def prepare_training_frame(
     records: list[dict[str, Any]],
     target_column: str,
     id_column: str | None,
+    excluded_features: list[str] | None = None,
 ) -> tuple[pd.DataFrame, pd.Series, list[str], list[str]]:
     df = pd.DataFrame(records)
     if target_column not in df.columns:
@@ -146,6 +175,8 @@ def prepare_training_frame(
     drop_cols = {target_column}
     if id_column and id_column in df.columns:
         drop_cols.add(id_column)
+    if excluded_features:
+        drop_cols.update(excluded_features)
 
     feature_cols = [c for c in df.columns if c not in drop_cols]
     if not feature_cols:
@@ -173,9 +204,12 @@ def train_and_evaluate_models(
     model_names: list[str] | None = None,
     calibration_method: str = "sigmoid",
     test_size: float = 0.2,
+    excluded_features: list[str] | None = None,
+    hyperparameters: dict[str, dict[str, Any]] | None = None,
+    version: int = 1,
 ) -> list[dict[str, Any]]:
     X, y, numeric_features, categorical_features = prepare_training_frame(
-        records, target_column, id_column
+        records, target_column, id_column, excluded_features=excluded_features
     )
 
     if len(X) < 30:
@@ -216,10 +250,13 @@ def train_and_evaluate_models(
 
     results: list[dict[str, Any]] = []
     for model_name in selected_models:
+        est_base, resolved_hp = _build_estimator(
+            model_name, pos_weight, (hyperparameters or {}).get(model_name)
+        )
         base_pipeline = Pipeline(
             steps=[
                 ("preprocessor", _build_preprocessor(numeric_features, categorical_features)),
-                ("classifier", _build_estimator(model_name, pos_weight)),
+                ("classifier", est_base),
             ]
         )
 
@@ -238,10 +275,13 @@ def train_and_evaluate_models(
         base_pipeline.fit(X_train, y_train)
 
         # Fit calibrated wrapper strictly on X_train
+        est_cal, _ = _build_estimator(
+            model_name, pos_weight, (hyperparameters or {}).get(model_name)
+        )
         cal_template = Pipeline(
             steps=[
                 ("preprocessor", _build_preprocessor(numeric_features, categorical_features)),
-                ("classifier", _build_estimator(model_name, pos_weight)),
+                ("classifier", est_cal),
             ]
         )
         calibrated_clf = CalibratedClassifierCV(
@@ -280,7 +320,7 @@ def train_and_evaluate_models(
             original_features=list(X.columns),
         )
 
-        artifact_path = artifacts_dir / f"dataset_{dataset_id}_{model_name}.joblib"
+        artifact_path = artifacts_dir / f"dataset_{dataset_id}_v{version}_{model_name}.joblib"
         joblib.dump(
             {
                 "calibrated_model": calibrated_clf,
@@ -327,6 +367,8 @@ def train_and_evaluate_models(
             {
                 "model_name": model_name,
                 "display_name": MODEL_DISPLAY_NAMES.get(model_name, model_name),
+                "version": version,
+                "hyperparameters": resolved_hp,
                 "is_calibrated": True,
                 "calibration_method": effective_cal_method,
                 "artifact_path": str(artifact_path),

@@ -21,6 +21,7 @@ from app.schemas.dataset import (
     CleanDatasetRequest,
     DatasetSummaryResponse,
     LoadSampleRequest,
+    UpdateDatasetSchemaRequest,
 )
 
 router = APIRouter(prefix="/api/datasets", tags=["Datasets & Preprocessing"])
@@ -131,7 +132,14 @@ async def upload_dataset(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
+    settings = get_settings()
     content = await file.read()
+    max_bytes = settings.MAX_UPLOAD_MB * 1024 * 1024
+    if len(content) > max_bytes:
+        raise HTTPException(
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            detail=f"Uploaded file exceeds maximum allowed size of {settings.MAX_UPLOAD_MB} MB.",
+        )
     try:
         df = load_dataframe_from_bytes(file.filename or "upload.csv", content)
         dataset_name = (name or Path(file.filename or "Uploaded Dataset").stem).strip()
@@ -298,6 +306,77 @@ def clean_dataset_endpoint(
     dataset.cleaning_report_json = report
     dataset.is_cleaned = True
 
+    db.commit()
+    db.refresh(dataset)
+    return DatasetSummaryResponse.model_validate(dataset)
+
+
+@router.patch("/{dataset_id}/schema", response_model=DatasetSummaryResponse)
+def update_dataset_schema(
+    dataset_id: int,
+    payload: UpdateDatasetSchemaRequest,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    dataset = get_owned_dataset(dataset_id, db, current_user)
+    records = db.scalars(
+        select(CustomerRecord)
+        .where(CustomerRecord.dataset_id == dataset.id)
+        .order_by(CustomerRecord.id.asc())
+    ).all()
+    if not records:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Dataset has no records.")
+
+    raw_df = pd.DataFrame([r.cleaned_features_json or r.raw_features_json for r in records])
+    if payload.target_column not in raw_df.columns:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Target column '{payload.target_column}' does not exist in dataset.",
+        )
+    if payload.id_column and payload.id_column not in raw_df.columns:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Identifier column '{payload.id_column}' does not exist in dataset.",
+        )
+
+    try:
+        schema = detect_schema(
+            raw_df,
+            requested_target=payload.target_column,
+            requested_id=payload.id_column,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+
+    excluded = [
+        c for c in payload.excluded_features
+        if c in raw_df.columns and c not in {schema["target_column"], schema["id_column"]}
+    ]
+    schema["excluded_features"] = excluded
+    profile = profile_dataframe(
+        raw_df,
+        target_col=schema["target_column"],
+        id_col=schema["id_column"],
+    )
+    if profile["churned_count"] == 0 or profile["retained_count"] == 0:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Selected target column must contain both positive (1/Yes) and negative (0/No) classes.",
+        )
+
+    norm_target = normalize_target_series(raw_df[schema["target_column"]])
+    i_col = schema["id_column"]
+    for idx, rec in enumerate(records):
+        feats = rec.cleaned_features_json or rec.raw_features_json
+        if i_col and feats.get(i_col) is not None:
+            rec.external_customer_id = str(feats.get(i_col))
+        t_val = norm_target.iloc[idx]
+        rec.actual_churn = int(t_val) if pd.notna(t_val) else None
+
+    dataset.target_column = schema["target_column"]
+    dataset.id_column = i_col
+    dataset.schema_json = schema
+    dataset.profile_json = profile
     db.commit()
     db.refresh(dataset)
     return DatasetSummaryResponse.model_validate(dataset)

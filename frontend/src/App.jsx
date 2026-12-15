@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { api } from './services/api';
@@ -13,11 +14,19 @@ import ExplainabilityCLVPage from './pages/ExplainabilityCLVPage';
 import RetentionPage from './pages/RetentionPage';
 import ReportsDriftPage from './pages/ReportsDriftPage';
 
-function Customer360Workspace() {
+function Customer360Routes() {
   const { user, loading: authLoading } = useAuth();
-  const [activeView, setActiveView] = useState('dashboard');
+  const navigate = useNavigate();
   const [datasets, setDatasets] = useState([]);
   const [activeDatasetId, setActiveDatasetId] = useState(null);
+
+  const handleNavigate = useCallback(
+    (target) => {
+      const cleanPath = target.startsWith('/') ? target : `/${target}`;
+      navigate(cleanPath);
+    },
+    [navigate]
+  );
 
   const refreshDatasets = useCallback(async (preferId = undefined) => {
     try {
@@ -52,57 +61,73 @@ function Customer360Workspace() {
   }
 
   if (!user) {
-    return <AuthPage />;
+    return (
+      <Routes>
+        <Route path="/login" element={<AuthPage />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
+      </Routes>
+    );
   }
 
   const activeDataset = datasets.find((d) => d.id === activeDatasetId) || null;
 
-  const renderPage = () => {
-    switch (activeView) {
-      case 'dashboard':
-        return <DashboardPage activeDataset={activeDataset} onNavigate={setActiveView} />;
-      case 'data':
-        return (
-          <DataCleaningPage
-            datasets={datasets}
-            activeDataset={activeDataset}
-            onSelectDataset={setActiveDatasetId}
-            onDatasetsChanged={refreshDatasets}
-            onNavigate={setActiveView}
-          />
-        );
-      case 'models':
-        return <ModelLabPage activeDataset={activeDataset} onNavigate={setActiveView} />;
-      case 'predictions':
-        return <PredictionsPage activeDataset={activeDataset} onNavigate={setActiveView} />;
-      case 'segments':
-        return <SegmentationPage activeDataset={activeDataset} onNavigate={setActiveView} />;
-      case 'explainability':
-        return <ExplainabilityCLVPage activeDataset={activeDataset} onNavigate={setActiveView} />;
-      case 'retention':
-        return <RetentionPage activeDataset={activeDataset} onNavigate={setActiveView} />;
-      case 'reports':
-        return (
-          <ReportsDriftPage
-            datasets={datasets}
-            activeDataset={activeDataset}
-            onNavigate={setActiveView}
-          />
-        );
-      default:
-        return <DashboardPage activeDataset={activeDataset} onNavigate={setActiveView} />;
-    }
-  };
-
   return (
     <Layout
-      activeView={activeView}
-      onSelectView={setActiveView}
       datasets={datasets}
       activeDataset={activeDataset}
       onSelectDataset={setActiveDatasetId}
     >
-      {renderPage()}
+      <Routes>
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/login" element={<Navigate to="/dashboard" replace />} />
+        <Route
+          path="/dashboard"
+          element={<DashboardPage activeDataset={activeDataset} onNavigate={handleNavigate} />}
+        />
+        <Route
+          path="/data"
+          element={
+            <DataCleaningPage
+              datasets={datasets}
+              activeDataset={activeDataset}
+              onSelectDataset={setActiveDatasetId}
+              onDatasetsChanged={refreshDatasets}
+              onNavigate={handleNavigate}
+            />
+          }
+        />
+        <Route
+          path="/models"
+          element={<ModelLabPage activeDataset={activeDataset} onNavigate={handleNavigate} />}
+        />
+        <Route
+          path="/predictions"
+          element={<PredictionsPage activeDataset={activeDataset} onNavigate={handleNavigate} />}
+        />
+        <Route
+          path="/segments"
+          element={<SegmentationPage activeDataset={activeDataset} onNavigate={handleNavigate} />}
+        />
+        <Route
+          path="/explainability"
+          element={<ExplainabilityCLVPage activeDataset={activeDataset} onNavigate={handleNavigate} />}
+        />
+        <Route
+          path="/retention"
+          element={<RetentionPage activeDataset={activeDataset} onNavigate={handleNavigate} />}
+        />
+        <Route
+          path="/reports"
+          element={
+            <ReportsDriftPage
+              datasets={datasets}
+              activeDataset={activeDataset}
+              onNavigate={handleNavigate}
+            />
+          }
+        />
+        <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      </Routes>
     </Layout>
   );
 }
@@ -111,7 +136,9 @@ export default function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <Customer360Workspace />
+        <BrowserRouter>
+          <Customer360Routes />
+        </BrowserRouter>
       </AuthProvider>
     </ThemeProvider>
   );

@@ -1,3 +1,7 @@
+import io
+import openpyxl
+
+
 def test_analytics_drift_and_reports(client, auth_headers):
     # Upload real custom CSV dataset (source_type='uploaded')
     rows = ["customer_id,tenure_months,monthly_charges,contract_type,support_tickets_90d,churn"]
@@ -66,3 +70,63 @@ def test_analytics_drift_and_reports(client, auth_headers):
     assert csv_res.status_code == 200
     assert "text/csv" in csv_res.headers["content-type"]
     assert "LIVE_UPLOADED" in csv_res.text
+
+    # Excel (.xlsx) multi-sheet export
+    xlsx_res = client.get(f"/api/reports/datasets/{ds_id}/export-excel", headers=auth_headers)
+    assert xlsx_res.status_code == 200
+    wb = openpyxl.load_workbook(io.BytesIO(xlsx_res.content))
+    assert set(wb.sheetnames) >= {"Scored Customers", "Model Comparison", "Dataset & Drift", "Retention Playbooks"}
+
+    # Executive PDF export
+    pdf_res = client.get(f"/api/reports/datasets/{ds_id}/export-pdf", headers=auth_headers)
+    assert pdf_res.status_code == 200
+    assert pdf_res.content[:4] == b"%PDF"
+
+    # Customer-level PDF export
+    pred_id = rep_res.json()["top_at_risk_customers"][0]["prediction_id"]
+    cust_pdf = client.get(f"/api/reports/datasets/{ds_id}/customers/{pred_id}/pdf", headers=auth_headers)
+    assert cust_pdf.status_code == 200
+    assert cust_pdf.content[:4] == b"%PDF"
+
+    # Schema reconfiguration + Hyperparameter v2 retraining + Monitoring lineage
+    schema_res = client.patch(
+        f"/api/datasets/{ds_id}/schema",
+        headers=auth_headers,
+        json={
+            "target_column": "churn",
+            "id_column": "customer_id",
+            "excluded_features": ["support_tickets_90d"],
+        },
+    )
+    assert schema_res.status_code == 200, schema_res.text
+    assert schema_res.json()["schema_json"]["excluded_features"] == ["support_tickets_90d"]
+
+    train_v2 = client.post(
+        f"/api/ml/datasets/{ds_id}/train",
+        headers=auth_headers,
+        json={
+            "model_names": ["random_forest"],
+            "hyperparameters": {"random_forest": {"n_estimators": 50, "max_depth": 6}},
+        },
+    )
+    assert train_v2.status_code == 200, train_v2.text
+    v2_run = train_v2.json()[0]
+    assert v2_run["version"] == 2
+    assert "support_tickets_90d" not in v2_run["feature_names_json"]
+    assert v2_run["hyperparameters_json"]["n_estimators"] == 50
+
+    mon_res = client.get(f"/api/ml/datasets/{ds_id}/monitoring", headers=auth_headers)
+    assert mon_res.status_code == 200
+    mon_data = mon_res.json()
+    assert len(mon_data["model_versions"]) == 3
+    assert mon_data["live_outcome_metrics_status"]["available"] is False
+
+    # Configurable risk thresholds
+    custom_batch = client.post(
+        f"/api/predictions/datasets/{ds_id}/batch",
+        headers=auth_headers,
+        json={
+            "risk_thresholds": {"critical_min": 0.85, "high_min": 0.65, "medium_min": 0.40}
+        },
+    )
+    assert custom_batch.status_code == 200, custom_batch.text
