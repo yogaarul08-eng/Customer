@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400 dark:bg-slate-600;
+  }
+}
+
+.bg-dot-grid {
+  background-image: radial-gradient(circle, rgba(99, 102, 241, 0.16) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.dark .bg-dot-grid {
+  background-image: radial-gradient(circle, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-slower,
+  .animate-fade-in-up {
+    animation: none !important;
+  }
+}
+
+@layer components {
+  .saas-card {
+    @apply bg-white/85 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 rounded-xl shadow-card dark:shadow-card-dark transition-shadow duration-200;
+  }
+
+  .saas-input {
+    @apply w-full rounded-lg border border-slate-300/90 dark:border-slate-700/90 bg-white/90 dark:bg-slate-950/90 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 transition;
+  }
+
+  .saas-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 hover:bg-brand-700 active:bg-brand-800 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-brand-600/20 disabled:opacity-50 disabled:cursor-not-allowed transition;
+  }
+
+  .saas-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300/90 dark:border-slate-700/90 bg-white/85 dark:bg-slate-900/85 hover:bg-slate-50 dark:hover:bg-slate-800 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 disabled:opacity-50 disabled:cursor-not-allowed transition;
+  }
+}

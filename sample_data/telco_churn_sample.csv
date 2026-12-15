@@ -1,0 +1,809 @@
+customer_id,tenure_months,monthly_charges,total_charges,contract_type,payment_method,internet_service,tech_support,online_security,paperless_billing,support_tickets_90d,avg_monthly_usage_gb,nps_score,churn
+TEL-10001,7.0,60.66,436.1,Month-to-month,Credit card,DSL,No,Yes,No,1.0,209.8,8.0,0
+TEL-10002,56.0,68.05,3874.44,Two year,Mailed check,DSL,No,Yes,No,3.0,150.0,7.0,0
+TEL-10003,48.0,19.0,951.53,Two year,Credit card,None,No,No,Yes,0.0,5.0,8.0,0
+TEL-10004,32.0,50.65,1697.41,Month-to-month,Bank transfer,DSL,No,Yes,Yes,2.0,213.0,2.0,0
+TEL-10005,32.0,83.93,2782.79,Two year,Electronic check,Fiber optic,Yes,No,Yes,2.0,287.8,8.0,0
+TEL-10006,62.0,96.95,,Two year,Credit card,Fiber optic,Yes,Yes,Yes,1.0,398.1,9.0,0
+TEL-10007,7.0,65.9,477.07,Month-to-month,Mailed check,DSL,Yes,Yes,No,2.0,222.2,6.0,1
+TEL-10008,51.0,66.75,3503.05,Two year,Electronic check,DSL,No,Yes,Yes,0.0,148.1,8.0,0
+TEL-10009,15.0,108.39,1679.9,Month-to-month,Electronic check,Fiber optic,Yes,Yes,No,0.0,237.6,6.0,1
+TEL-10010,7.0,86.73,570.51,Two year,Bank transfer,Fiber optic,Yes,Yes,Yes,3.0,445.9,6.0,0
+TEL-10011,38.0,55.03,1955.6,One year,Electronic check,DSL,Yes,No,Yes,2.0,166.3,8.0,0
+TEL-10012,71.0,19.0,1403.09,One year,Electronic check,None,No,No,Yes,1.0,7.2,10.0,0
+TEL-10013,53.0,73.29,3661.4,Month-to-month,Electronic check,DSL,No,No,No,1.0,197.6,7.0,1
+TEL-10014,55.0,92.89,4945.06,Two year,Mailed check,Fiber optic,Yes,No,Yes,0.0,358.6,10.0,0
+TEL-10015,52.0,94.56,4815.23,Month-to-month,Mailed check,Fiber optic,Yes,No,Yes,4.0,392.1,6.0,1
+TEL-10016,57.0,41.27,2202.25,Month-to-month,Mailed check,DSL,No,No,No,1.0,108.6,7.0,0
+TEL-10017,37.0,95.99,3277.03,Month-to-month,Electronic check,Fiber optic,Yes,Yes,Yes,1.0,337.5,7.0,1
+TEL-10018,10.0,64.84,680.32,One year,Electronic check,DSL,No,Yes,Yes,0.0,79.8,6.0,0
+TEL-10019,61.0,57.6,3632.94,Month-to-month,Bank transfer,DSL,No,Yes,Yes,1.0,181.6,8.0,0
+TEL-10020,33.0,92.22,3160.74,Two year,Mailed check,Fiber optic,No,No,Yes,1.0,318.7,6.0,0
+TEL-10021,37.0,111.96,3964.36,One year,Bank transfer,Fiber optic,Yes,No,Yes,0.0,335.5,7.0,0
+TEL-10022,27.0,79.0,2023.39,Month-to-month,Electronic check,Fiber optic,No,Yes,Yes,2.0,312.0,3.0,1
+TEL-10023,14.0,19.0,259.45,Month-to-month,Electronic check,None,No,No,No,0.0,11.2,6.0,0
+TEL-10024,67.0,45.66,2994.77,Month-to-month,Electronic check,DSL,No,No,Yes,4.0,97.2,8.0,0
+TEL-10025,57.0,97.26,5104.35,One year,Mailed check,Fiber optic,No,No,Yes,0.0,363.5,9.0,0
+TEL-10026,47.0,33.9,1627.24,Two year,Mailed check,None,No,No,Yes,0.0,106.9,9.0,0
+TEL-10027,29.0,52.71,1604.36,Month-to-month,Credit card,DSL,No,No,Yes,1.0,114.4,10.0,0
+TEL-10028,60.0,62.35,3698.84,Two year,Mailed check,DSL,Yes,No,Yes,0.0,175.4,9.0,0
+TEL-10029,40.0,19.0,737.56,Month-to-month,Mailed check,None,No,No,Yes,1.0,48.8,6.0,0
+TEL-10030,32.0,96.46,2997.38,Two year,Bank transfer,Fiber optic,No,Yes,Yes,0.0,320.4,7.0,0
+TEL-10031,33.0,92.39,2843.04,Two year,Electronic check,Fiber optic,Yes,Yes,Yes,1.0,236.0,8.0,0
+TEL-10032,17.0,51.53,836.24,One year,Mailed check,DSL,No,No,No,3.0,73.4,6.0,0
+TEL-10033,7.0,87.78,605.41,One year,Electronic check,Fiber optic,No,No,No,0.0,277.0,7.0,1
+TEL-10034,40.0,52.21,,Two year,Mailed check,DSL,No,No,Yes,1.0,27.4,9.0,0
+TEL-10035,64.0,79.77,5058.59,Month-to-month,Electronic check,Fiber optic,No,No,Yes,2.0,397.4,8.0,0
+TEL-10036,5.0,88.1,453.88,Month-to-month,Credit card,Fiber optic,No,Yes,Yes,1.0,340.2,4.0,1
+TEL-10037,62.0,89.56,5271.09,Month-to-month,Credit card,Fiber optic,No,No,No,2.0,318.4,6.0,1
+TEL-10038,60.0,111.64,6186.62,Month-to-month,Electronic check,Fiber optic,Yes,Yes,Yes,3.0,199.5,6.0,1
+TEL-10039,20.0,87.56,1619.81,One year,Bank transfer,Fiber optic,No,No,Yes,1.0,219.7,8.0,1
+TEL-10040,46.0,97.63,4210.03,One year,Bank transfer,Fiber optic,Yes,No,Yes,1.0,319.9,10.0,0
+TEL-10041,12.0,22.1,263.65,Two year,Electronic check,None,No,No,Yes,3.0,133.4,10.0,0
+TEL-10042,55.0,81.28,4582.45,Month-to-month,Credit card,Fiber optic,No,Yes,Yes,6.0,281.6,4.0,0
+TEL-10043,51.0,88.21,4657.45,One year,Bank transfer,Fiber optic,No,No,No,1.0,367.5,8.0,0
+TEL-10044,26.0,97.63,2544.89,Month-to-month,Credit card,Fiber optic,Yes,Yes,No,4.0,293.6,6.0,1
+TEL-10045,5.0,82.49,401.07,Month-to-month,Credit card,Fiber optic,Yes,Yes,Yes,1.0,323.0,5.0,1
+TEL-10046,70.0,78.88,5190.78,One year,Electronic check,Fiber optic,No,No,Yes,0.0,386.8,9.0,0
+TEL-10047,33.0,67.21,2156.24,Two year,Mailed check,DSL,Yes,Yes,Yes,1.0,126.0,7.0,0
+TEL-10048,65.0,85.15,5331.15,One year,Mailed check,Fiber optic,Yes,No,Yes,1.0,282.0,5.0,0
+TEL-10049,49.0,38.08,1927.69,Month-to-month,Electronic check,None,No,No,Yes,6.0,103.0,5.0,1
+TEL-10050,57.0,28.56,1600.69,One year,Electronic check,None,No,No,Yes,0.0,27.5,9.0,0
+TEL-10051,55.0,101.05,5276.56,Month-to-month,Credit card,Fiber optic,No,Yes,No,2.0,380.0,9.0,1
+TEL-10052,15.0,90.5,1299.87,Two year,Electronic check,Fiber optic,No,Yes,No,1.0,282.3,7.0,1
+TEL-10053,27.0,88.77,2247.57,One year,Mailed check,Fiber optic,No,Yes,No,0.0,397.4,6.0,0
+TEL-10054,34.0,59.1,2088.6,Month-to-month,Credit card,DSL,Yes,Yes,No,7.0,160.0,4.0,1
+TEL-10055,36.0,88.11,2938.96,Month-to-month,Electronic check,Fiber optic,No,Yes,Yes,3.0,343.9,3.0,1
+TEL-10056,4.0,24.12,88.92,Month-to-month,,None,No,No,Yes,3.0,32.2,3.0,1
+TEL-10057,40.0,47.01,1774.7,Two year,Credit card,DSL,No,Yes,Yes,0.0,117.2,9.0,0
+TEL-10058,12.0,19.0,233.79,Month-to-month,Mailed check,None,No,No,Yes,2.0,24.9,5.0,1
+TEL-10059,54.0,50.93,2717.36,Two year,Electronic check,DSL,No,No,Yes,1.0,120.7,10.0,0
+TEL-10060,50.0,27.93,1398.4,One year,Electronic check,None,No,No,No,0.0,77.8,6.0,0
+TEL-10061,67.0,92.38,5982.14,One year,Credit card,Fiber optic,No,Yes,Yes,1.0,308.8,8.0,0
+TEL-10062,54.0,76.48,3836.4,Month-to-month,Electronic check,Fiber optic,No,No,Yes,2.0,237.7,6.0,1
+TEL-10063,27.0,94.45,2629.97,Two year,Mailed check,Fiber optic,Yes,No,Yes,2.0,227.6,9.0,0
+TEL-10064,70.0,22.27,1473.08,Month-to-month,Electronic check,None,No,No,No,3.0,5.0,8.0,0
+TEL-10065,30.0,32.74,907.85,One year,Mailed check,DSL,No,Yes,Yes,2.0,179.0,8.0,0
+TEL-10066,24.0,19.4,463.02,One year,Credit card,None,No,No,Yes,1.0,5.0,10.0,0
+TEL-10067,66.0,98.25,6035.95,One year,Mailed check,Fiber optic,No,Yes,Yes,1.0,336.5,8.0,0
+TEL-10068,27.0,19.0,478.35,Two year,Credit card,None,No,No,No,0.0,32.5,10.0,0
+TEL-10069,6.0,61.07,375.23,Month-to-month,Electronic check,DSL,No,Yes,No,0.0,141.4,5.0,1
+TEL-10070,34.0,77.06,2577.88,Month-to-month,Mailed check,DSL,Yes,No,Yes,0.0,169.1,6.0,0
+TEL-10071,58.0,19.0,1048.44,Month-to-month,Credit card,None,No,No,No,1.0,33.7,8.0,1
+TEL-10072,14.0,82.02,1108.46,Month-to-month,Mailed check,Fiber optic,No,No,Yes,5.0,171.0,2.0,1
+TEL-10073,34.0,83.61,2884.82,Month-to-month,Electronic check,Fiber optic,Yes,Yes,No,7.0,302.2,5.0,1
+TEL-10074,10.0,83.46,775.03,Month-to-month,Credit card,DSL,Yes,Yes,Yes,1.0,168.4,6.0,0
+TEL-10075,50.0,89.21,4171.2,Month-to-month,Mailed check,Fiber optic,Yes,No,Yes,0.0,410.2,9.0,0
+TEL-10076,35.0,90.44,3165.76,Month-to-month,Mailed check,Fiber optic,Yes,No,No,1.0,412.8,7.0,0
+TEL-10077,24.0,108.87,2610.02,Month-to-month,Credit card,Fiber optic,Yes,Yes,Yes,1.0,245.0,7.0,1
+TEL-10078,17.0,88.28,1570.43,One year,Electronic check,Fiber optic,No,No,Yes,1.0,300.8,8.0,0
+TEL-10079,41.0,19.0,754.61,One year,Electronic check,None,No,No,No,1.0,5.0,7.0,0
+TEL-10080,49.0,61.85,2813.84,Month-to-month,Electronic check,DSL,Yes,Yes,No,0.0,228.6,7.0,0
+TEL-10081,68.0,94.7,6374.43,Month-to-month,Mailed check,Fiber optic,Yes,No,Yes,0.0,375.7,9.0,1
+TEL-10082,32.0,90.07,2890.84,Month-to-month,Electronic check,Fiber optic,Yes,Yes,No,4.0,339.3,5.0,1
+TEL-10083,12.0,61.89,696.74,One year,Bank transfer,Fiber optic,No,No,No,0.0,329.1,7.0,1
+TEL-10084,60.0,61.49,3659.41,Month-to-month,Electronic check,DSL,Yes,No,Yes,2.0,220.9,7.0,0
+TEL-10085,46.0,19.0,,Month-to-month,Bank transfer,None,No,No,No,2.0,91.6,9.0,1
+TEL-10086,51.0,39.35,2066.68,Month-to-month,Electronic check,None,No,No,Yes,1.0,88.7,7.0,0
+TEL-10087,8.0,97.68,803.77,Month-to-month,Mailed check,Fiber optic,Yes,Yes,No,1.0,345.1,5.0,1
+TEL-10088,23.0,73.4,1647.43,Month-to-month,Electronic check,Fiber optic,No,No,Yes,1.0,300.8,4.0,1
+TEL-10089,56.0,83.36,4881.39,One year,Bank transfer,Fiber optic,Yes,No,Yes,3.0,362.2,7.0,0
+TEL-10090,60.0,44.05,2768.2,One year,Mailed check,DSL,Yes,No,Yes,0.0,189.9,10.0,0
+TEL-10091,32.0,57.56,1725.52,One year,Mailed check,DSL,Yes,Yes,Yes,0.0,134.5,9.0,0
+TEL-10092,58.0,63.66,3573.4,One year,Credit card,DSL,No,No,No,0.0,125.7,9.0,0
+TEL-10093,61.0,81.2,4943.5,One year,Bank transfer,DSL,No,Yes,No,2.0,207.3,9.0,0
+TEL-10094,28.0,88.9,2317.52,Month-to-month,Electronic check,Fiber optic,No,No,Yes,2.0,411.5,7.0,1
+TEL-10095,65.0,81.13,5113.9,Two year,Credit card,Fiber optic,No,No,Yes,1.0,278.8,10.0,0
+TEL-10096,21.0,85.9,1720.83,One year,Electronic check,Fiber optic,Yes,No,Yes,0.0,305.5,9.0,0
+TEL-10097,18.0,78.91,1482.55,Month-to-month,Electronic check,Fiber optic,No,Yes,Yes,1.0,339.3,8.0,1
+TEL-10098,50.0,115.57,5625.41,One year,Mailed check,Fiber optic,Yes,Yes,Yes,0.0,346.8,8.0,0
+TEL-10099,46.0,58.21,2728.93,Month-to-month,Electronic check,DSL,No,Yes,No,2.0,116.3,5.0,1
+TEL-10100,11.0,102.1,1089.71,Month-to-month,Electronic check,Fiber optic,No,No,No,1.0,423.6,7.0,1
+TEL-10101,60.0,95.24,5355.17,One year,Bank transfer,Fiber optic,No,No,Yes,0.0,343.2,10.0,1
+TEL-10102,15.0,43.46,672.9,Two year,Electronic check,DSL,No,Yes,Yes,0.0,174.2,10.0,0
+TEL-10103,58.0,55.67,2970.73,Two year,Credit card,DSL,Yes,No,No,0.0,241.7,10.0,0
+TEL-10104,1.0,75.64,70.14,Month-to-month,Credit card,Fiber optic,No,No,Yes,4.0,295.3,7.0,1
+TEL-10105,58.0,23.24,1303.94,Month-to-month,Bank transfer,None,No,No,Yes,2.0,20.1,8.0,0
+TEL-10106,57.0,23.43,1347.93,Two year,Bank transfer,None,No,No,Yes,0.0,5.0,9.0,0
+TEL-10107,57.0,88.46,4862.83,Month-to-month,Bank transfer,DSL,No,Yes,Yes,3.0,135.5,4.0,0
+TEL-10108,48.0,51.77,2307.59,Two year,Credit card,DSL,Yes,No,Yes,1.0,63.1,9.0,0
+TEL-10109,34.0,84.18,2751.41,Month-to-month,Electronic check,Fiber optic,No,No,No,4.0,361.1,5.0,1
+TEL-10110,51.0,29.86,1449.53,Month-to-month,Electronic check,None,No,No,Yes,3.0,48.1,7.0,1
+TEL-10111,20.0,81.99,1509.77,Month-to-month,Mailed check,Fiber optic,No,No,Yes,1.0,304.8,6.0,1
+TEL-10112,57.0,25.05,1412.89,Two year,Mailed check,None,No,No,Yes,1.0,19.5,9.0,0
+TEL-10113,41.0,44.07,1689.72,Month-to-month,Electronic check,DSL,No,No,No,4.0,186.9,5.0,1
+TEL-10114,34.0,83.01,2702.04,Month-to-month,Bank transfer,Fiber optic,No,No,Yes,1.0,257.5,8.0,0
+TEL-10115,37.0,86.86,3224.6,Month-to-month,Electronic check,Fiber optic,No,No,Yes,0.0,331.2,,0
+TEL-10116,41.0,65.11,2707.59,Month-to-month,Credit card,DSL,Yes,No,Yes,1.0,183.5,7.0,0
+TEL-10117,3.0,67.42,193.01,Month-to-month,Electronic check,DSL,Yes,No,Yes,1.0,47.0,8.0,0
+TEL-10118,11.0,95.42,1010.57,One year,Electronic check,Fiber optic,No,No,Yes,0.0,357.7,10.0,1
+TEL-10119,18.0,70.9,1215.07,Month-to-month,Electronic check,DSL,Yes,No,No,0.0,52.9,8.0,1
+TEL-10120,9.0,24.68,231.98,Two year,Electronic check,None,No,No,Yes,1.0,18.5,10.0,1
+TEL-10121,32.0,42.87,1296.07,Two year,Electronic check,DSL,No,No,Yes,0.0,81.0,8.0,0
+TEL-10122,49.0,56.3,2603.7,Month-to-month,Electronic check,DSL,Yes,No,Yes,2.0,223.7,7.0,0
+TEL-10123,48.0,87.91,4126.23,Month-to-month,Electronic check,Fiber optic,Yes,No,No,4.0,256.4,6.0,1
+TEL-10124,34.0,56.4,1811.38,One year,Electronic check,DSL,No,No,No,1.0,54.2,8.0,1
+TEL-10125,62.0,85.46,4982.58,Month-to-month,Mailed check,Fiber optic,Yes,No,No,2.0,327.3,6.0,0
+TEL-10126,41.0,19.0,726.39,Month-to-month,Mailed check,None,No,No,Yes,4.0,5.0,5.0,0
+TEL-10127,6.0,70.71,425.63,Two year,Electronic check,Fiber optic,No,No,No,1.0,237.2,6.0,0
+TEL-10128,56.0,44.31,2480.29,Two year,Electronic check,DSL,No,Yes,No,0.0,173.9,10.0,0
+TEL-10129,42.0,79.77,3365.49,One year,,Fiber optic,No,No,Yes,1.0,210.5,8.0,0
+TEL-10130,46.0,68.04,3194.09,Month-to-month,Electronic check,Fiber optic,No,No,Yes,1.0,263.0,6.0,1
+TEL-10131,41.0,44.5,1755.95,One year,Electronic check,DSL,No,No,No,0.0,113.4,8.0,0
+TEL-10132,40.0,58.26,2422.21,One year,Bank transfer,DSL,Yes,No,Yes,1.0,189.1,,0
+TEL-10133,7.0,41.31,293.6,Month-to-month,Credit card,DSL,No,No,No,2.0,216.3,7.0,1
+TEL-10134,41.0,27.61,1159.87,One year,Credit card,None,No,No,Yes,1.0,85.7,6.0,0
+TEL-10135,58.0,31.03,1824.44,Month-to-month,Mailed check,None,No,No,Yes,1.0,16.6,5.0,1
+TEL-10136,22.0,19.0,404.04,Month-to-month,Mailed check,None,No,No,Yes,5.0,5.0,6.0,0
+TEL-10137,44.0,91.85,3866.79,Month-to-month,Electronic check,Fiber optic,Yes,Yes,No,8.0,341.5,2.0,1
+TEL-10138,3.0,67.11,196.28,Month-to-month,Bank transfer,DSL,Yes,No,No,1.0,225.9,7.0,1
+TEL-10139,26.0,19.0,460.71,Month-to-month,Bank transfer,None,No,No,Yes,4.0,92.9,7.0,0
+TEL-10140,32.0,82.56,2585.56,Two year,Credit card,Fiber optic,Yes,No,Yes,1.0,345.5,10.0,0
+TEL-10141,71.0,99.37,6530.42,Two year,Credit card,Fiber optic,No,Yes,Yes,1.0,254.6,10.0,0
+TEL-10142,16.0,32.4,477.19,One year,Mailed check,None,No,No,Yes,1.0,5.0,8.0,0
+TEL-10143,20.0,59.71,1243.28,Two year,Bank transfer,DSL,No,No,No,2.0,251.4,10.0,0
+TEL-10144,30.0,70.79,2144.12,Two year,Credit card,DSL,Yes,No,Yes,0.0,67.1,5.0,0
+TEL-10145,72.0,19.0,,Month-to-month,Electronic check,None,No,No,Yes,2.0,5.0,7.0,0
+TEL-10146,62.0,66.86,3997.51,Month-to-month,Credit card,DSL,No,No,Yes,1.0,196.8,9.0,0
+TEL-10147,3.0,99.72,297.42,Month-to-month,Electronic check,Fiber optic,Yes,Yes,No,2.0,296.3,5.0,1
+TEL-10148,17.0,91.6,1613.11,Month-to-month,Credit card,Fiber optic,No,No,Yes,0.0,255.0,8.0,1
+TEL-10149,60.0,91.68,5527.26,One year,Bank transfer,Fiber optic,No,Yes,No,0.0,404.0,9.0,1
+TEL-10150,5.0,88.46,441.56,Month-to-month,Electronic check,Fiber optic,No,Yes,Yes,1.0,345.4,6.0,1
+TEL-10151,62.0,65.38,3971.79,Month-to-month,Bank transfer,DSL,Yes,Yes,Yes,1.0,124.0,7.0,1
+TEL-10152,21.0,27.49,557.05,Month-to-month,Electronic check,None,No,No,No,2.0,5.0,5.0,0
+TEL-10153,67.0,87.04,5894.73,Month-to-month,Bank transfer,Fiber optic,Yes,No,Yes,3.0,432.6,6.0,0
+TEL-10154,22.0,90.24,2079.64,Two year,Credit card,Fiber optic,No,No,No,3.0,318.7,7.0,1
+TEL-10155,32.0,19.0,592.93,Month-to-month,Bank transfer,None,No,No,Yes,1.0,101.9,6.0,0
+TEL-10156,48.0,90.86,4234.74,Month-to-month,Credit card,Fiber optic,Yes,Yes,No,4.0,369.1,7.0,0
+TEL-10157,10.0,87.43,853.01,Month-to-month,Electronic check,DSL,Yes,Yes,No,1.0,116.4,7.0,1
+TEL-10158,41.0,62.05,2481.26,Month-to-month,Electronic check,DSL,Yes,Yes,No,5.0,116.8,7.0,0
+TEL-10159,37.0,59.73,2317.82,One year,Mailed check,DSL,Yes,No,Yes,2.0,224.5,6.0,1
+TEL-10160,57.0,79.62,4592.26,Month-to-month,Electronic check,Fiber optic,No,Yes,No,1.0,400.4,5.0,1
+TEL-10161,72.0,57.19,3980.54,Month-to-month,Mailed check,DSL,No,No,No,1.0,41.8,8.0,0
+TEL-10162,48.0,81.01,3765.2,Month-to-month,Electronic check,Fiber optic,No,Yes,Yes,1.0,350.2,10.0,1
+TEL-10163,30.0,66.24,1939.51,Two year,Mailed check,DSL,Yes,Yes,Yes,0.0,138.3,10.0,0
+TEL-10164,30.0,96.06,2665.01,One year,Mailed check,Fiber optic,No,Yes,No,0.0,263.2,7.0,0
+TEL-10165,31.0,61.36,1880.51,One year,Credit card,DSL,Yes,Yes,Yes,0.0,159.4,9.0,0
+TEL-10166,59.0,61.49,3720.35,One year,Electronic check,DSL,No,No,No,0.0,70.8,10.0,0
+TEL-10167,24.0,97.81,2361.23,One year,Credit card,Fiber optic,Yes,No,No,1.0,294.3,6.0,0
+TEL-10168,13.0,106.02,1303.55,Month-to-month,Mailed check,Fiber optic,Yes,Yes,Yes,1.0,276.1,8.0,0
+TEL-10169,25.0,83.34,2114.01,Month-to-month,Electronic check,Fiber optic,No,No,Yes,3.0,292.5,5.0,1
+TEL-10170,2.0,120.79,244.85,Month-to-month,Mailed check,Fiber optic,Yes,No,Yes,4.0,316.1,4.0,1
+TEL-10171,8.0,92.02,702.39,Month-to-month,Mailed check,Fiber optic,No,No,Yes,5.0,264.1,4.0,1
+TEL-10172,7.0,27.09,189.81,Two year,Electronic check,None,No,No,No,2.0,111.5,8.0,0
+TEL-10173,56.0,81.68,4571.44,Month-to-month,Mailed check,Fiber optic,Yes,No,Yes,4.0,347.1,5.0,0
+TEL-10174,53.0,23.08,1258.92,One year,Electronic check,None,No,No,Yes,2.0,123.7,5.0,0
+TEL-10175,51.0,37.55,1795.72,Two year,Mailed check,None,No,No,No,0.0,16.2,9.0,0
+TEL-10176,34.0,98.24,3157.55,Month-to-month,Bank transfer,Fiber optic,No,No,Yes,3.0,289.8,3.0,1
+TEL-10177,52.0,68.04,3478.56,Two year,Mailed check,DSL,No,No,No,1.0,241.7,8.0,0
+TEL-10178,12.0,31.46,349.48,One year,Credit card,None,No,No,Yes,0.0,5.0,9.0,0
+TEL-10179,65.0,42.07,2663.53,Two year,Electronic check,DSL,No,No,Yes,2.0,135.2,9.0,0
+TEL-10180,37.0,86.63,3277.33,Month-to-month,Credit card,Fiber optic,No,No,Yes,2.0,359.6,8.0,1
+TEL-10181,68.0,76.21,,Month-to-month,Credit card,Fiber optic,No,Yes,No,3.0,251.9,8.0,1
+TEL-10182,11.0,75.87,817.71,Month-to-month,Credit card,Fiber optic,Yes,No,No,4.0,359.1,8.0,1
+TEL-10183,36.0,64.27,2426.33,Month-to-month,Credit card,DSL,Yes,No,No,1.0,177.1,6.0,0
+TEL-10184,51.0,28.97,1456.45,Month-to-month,Electronic check,None,No,No,No,3.0,94.8,7.0,1
+TEL-10185,36.0,32.58,1155.03,Two year,Mailed check,None,No,No,No,1.0,74.0,7.0,0
+TEL-10186,33.0,94.72,3102.76,One year,Electronic check,Fiber optic,Yes,No,No,0.0,391.5,10.0,0
+TEL-10187,12.0,67.05,759.69,Month-to-month,Credit card,DSL,Yes,No,Yes,2.0,138.9,6.0,1
+TEL-10188,28.0,78.65,2068.15,Month-to-month,Bank transfer,Fiber optic,No,Yes,No,3.0,272.6,8.0,0
+TEL-10189,18.0,23.0,417.34,Month-to-month,Electronic check,None,No,No,No,5.0,141.0,4.0,1
+TEL-10190,22.0,67.68,1446.45,Month-to-month,Credit card,Fiber optic,No,No,No,2.0,236.0,8.0,1
+TEL-10191,50.0,19.0,909.8,Two year,Electronic check,None,No,No,Yes,1.0,5.0,9.0,0
+TEL-10192,46.0,31.04,1319.44,Month-to-month,Bank transfer,None,No,No,Yes,2.0,56.1,7.0,1
+TEL-10193,44.0,88.85,4026.63,Month-to-month,Bank transfer,Fiber optic,Yes,Yes,No,2.0,409.4,7.0,1
+TEL-10194,27.0,96.29,2402.77,One year,Electronic check,Fiber optic,No,Yes,Yes,0.0,330.4,8.0,0
+TEL-10195,70.0,34.53,2459.39,Month-to-month,Bank transfer,None,No,No,Yes,4.0,80.0,7.0,0
+TEL-10196,7.0,76.12,516.67,Month-to-month,Credit card,Fiber optic,No,No,No,0.0,210.2,6.0,1
+TEL-10197,25.0,59.61,1487.02,One year,Electronic check,DSL,No,No,Yes,0.0,117.5,7.0,0
+TEL-10198,9.0,19.0,,One year,Mailed check,None,No,No,Yes,2.0,5.0,6.0,0
+TEL-10199,25.0,36.46,856.99,Two year,Electronic check,DSL,No,No,Yes,2.0,187.9,5.0,0
+TEL-10200,70.0,97.17,6729.39,One year,Bank transfer,Fiber optic,Yes,Yes,Yes,1.0,234.9,10.0,0
+TEL-10201,27.0,83.53,2278.83,Month-to-month,Electronic check,Fiber optic,No,Yes,No,3.0,249.7,4.0,1
+TEL-10202,66.0,83.82,5230.14,One year,Credit card,Fiber optic,No,Yes,No,2.0,348.3,,0
+TEL-10203,36.0,42.77,1503.89,Two year,Credit card,None,No,No,No,0.0,83.4,9.0,0
+TEL-10204,51.0,73.5,3665.3,One year,Electronic check,Fiber optic,No,Yes,No,2.0,311.3,9.0,0
+TEL-10205,33.0,99.64,3117.39,Two year,Electronic check,Fiber optic,Yes,Yes,No,1.0,351.4,5.0,0
+TEL-10206,20.0,78.55,1560.72,Two year,Bank transfer,Fiber optic,No,Yes,Yes,0.0,349.6,,0
+TEL-10207,56.0,32.63,1715.76,Two year,Bank transfer,None,No,No,No,1.0,13.2,9.0,0
+TEL-10208,70.0,92.84,6409.55,Month-to-month,Mailed check,Fiber optic,Yes,No,Yes,2.0,259.8,7.0,0
+TEL-10209,19.0,27.6,490.18,One year,Electronic check,None,No,No,Yes,0.0,56.1,10.0,0
+TEL-10210,57.0,45.02,2522.82,Month-to-month,Electronic check,DSL,No,No,No,2.0,178.7,6.0,1
+TEL-10211,19.0,19.0,346.74,One year,Credit card,None,No,No,No,1.0,74.2,5.0,0
+TEL-10212,52.0,32.81,1669.94,One year,Mailed check,None,No,No,Yes,1.0,42.2,9.0,0
+TEL-10213,57.0,40.82,2271.8,Two year,Credit card,None,No,No,No,0.0,5.0,8.0,0
+TEL-10214,33.0,28.56,978.32,Two year,Mailed check,None,No,No,Yes,1.0,63.0,5.0,0
+TEL-10215,54.0,81.47,4327.63,Month-to-month,Credit card,Fiber optic,Yes,No,Yes,3.0,319.9,6.0,1
+TEL-10216,20.0,57.22,1174.62,One year,Electronic check,DSL,No,No,Yes,0.0,118.4,10.0,0
+TEL-10217,6.0,77.06,438.93,One year,Electronic check,DSL,No,No,Yes,0.0,128.8,,1
+TEL-10218,7.0,68.97,466.26,Month-to-month,Credit card,DSL,Yes,Yes,Yes,5.0,107.0,7.0,1
+TEL-10219,33.0,37.89,1162.55,Month-to-month,Credit card,None,No,No,Yes,2.0,73.9,5.0,1
+TEL-10220,65.0,19.0,1203.75,Month-to-month,Electronic check,None,No,No,Yes,0.0,5.0,8.0,0
+TEL-10221,10.0,53.6,539.72,One year,Mailed check,DSL,No,No,Yes,2.0,90.4,5.0,0
+TEL-10222,33.0,59.89,2033.61,Month-to-month,Mailed check,DSL,No,No,No,3.0,126.9,6.0,1
+TEL-10223,51.0,85.77,4346.14,Two year,Mailed check,Fiber optic,No,No,No,0.0,408.8,8.0,0
+TEL-10224,15.0,80.72,1214.69,Month-to-month,Electronic check,Fiber optic,No,Yes,No,2.0,378.0,4.0,1
+TEL-10225,52.0,82.31,4036.34,Two year,Credit card,Fiber optic,Yes,No,Yes,0.0,229.8,10.0,0
+TEL-10226,23.0,99.39,2114.15,Month-to-month,Electronic check,Fiber optic,Yes,No,No,1.0,394.3,6.0,1
+TEL-10227,59.0,107.32,6477.0,Two year,Bank transfer,Fiber optic,Yes,Yes,No,0.0,394.2,8.0,0
+TEL-10228,42.0,102.37,4048.94,Month-to-month,Electronic check,Fiber optic,No,Yes,Yes,4.0,255.4,7.0,0
+TEL-10229,40.0,71.14,2651.68,One year,Electronic check,DSL,No,No,Yes,0.0,6.3,10.0,0
+TEL-10230,13.0,83.28,1127.98,Two year,Bank transfer,Fiber optic,No,No,Yes,3.0,316.0,8.0,1
+TEL-10231,34.0,21.04,747.74,Two year,Electronic check,None,No,No,Yes,0.0,86.7,7.0,0
+TEL-10232,62.0,74.83,4639.99,Two year,Bank transfer,DSL,Yes,No,Yes,1.0,232.5,9.0,0
+TEL-10233,2.0,96.77,187.58,Month-to-month,Electronic check,Fiber optic,Yes,No,Yes,0.0,272.1,4.0,1
+TEL-10234,55.0,80.67,4562.51,Month-to-month,Credit card,Fiber optic,Yes,No,Yes,3.0,416.4,8.0,0
+TEL-10235,36.0,78.18,2664.23,Month-to-month,Bank transfer,Fiber optic,No,Yes,No,2.0,197.5,4.0,1
+TEL-10236,52.0,28.67,1454.79,Month-to-month,Credit card,None,No,No,Yes,3.0,5.0,5.0,1
+TEL-10237,48.0,80.32,3725.87,One year,Electronic check,Fiber optic,No,No,Yes,1.0,297.1,8.0,1
+TEL-10238,32.0,67.75,2251.8,One year,Electronic check,DSL,Yes,Yes,No,0.0,208.4,9.0,0
+TEL-10239,23.0,34.19,817.49,One year,Mailed check,None,No,No,Yes,0.0,96.4,8.0,0
+TEL-10240,46.0,31.21,1442.29,Two year,Mailed check,None,No,No,Yes,0.0,77.5,10.0,0
+TEL-10241,11.0,94.63,,One year,Electronic check,Fiber optic,No,No,Yes,0.0,245.7,9.0,0
+TEL-10242,43.0,63.65,2689.56,Two year,Electronic check,Fiber optic,No,No,Yes,1.0,367.4,9.0,0
+TEL-10243,7.0,84.41,562.44,Month-to-month,Mailed check,Fiber optic,No,No,Yes,2.0,348.0,4.0,1
+TEL-10244,47.0,88.6,4310.11,Month-to-month,Electronic check,Fiber optic,No,No,Yes,5.0,228.1,8.0,1
+TEL-10245,46.0,67.5,2912.47,One year,Mailed check,Fiber optic,No,No,Yes,0.0,206.3,7.0,1
+TEL-10246,7.0,47.78,310.06,Two year,Electronic check,DSL,No,No,No,1.0,202.1,10.0,0
+TEL-10247,55.0,19.0,1057.1,Month-to-month,Electronic check,None,No,No,No,1.0,15.1,10.0,0
+TEL-10248,30.0,54.21,1592.03,Month-to-month,Bank transfer,DSL,No,No,Yes,4.0,74.3,6.0,0
+TEL-10249,57.0,75.46,4425.9,One year,,DSL,No,Yes,Yes,0.0,133.6,10.0,0
+TEL-10250,3.0,115.21,321.33,Month-to-month,Electronic check,Fiber optic,Yes,Yes,Yes,3.0,340.0,1.0,1
+TEL-10251,13.0,19.0,252.96,Month-to-month,Mailed check,None,No,No,No,2.0,20.4,5.0,0
+TEL-10252,36.0,73.0,2430.52,Two year,Bank transfer,DSL,Yes,Yes,No,1.0,59.6,9.0,0
+TEL-10253,14.0,29.31,379.01,One year,Mailed check,None,No,No,Yes,2.0,128.7,8.0,0
+TEL-10254,24.0,27.68,651.01,Month-to-month,Bank transfer,None,No,No,Yes,1.0,80.2,5.0,1
+TEL-10255,48.0,85.79,3906.95,Two year,Credit card,Fiber optic,No,No,Yes,1.0,301.6,8.0,0
+TEL-10256,11.0,90.89,996.97,Month-to-month,Mailed check,Fiber optic,No,Yes,No,1.0,303.8,3.0,1
+TEL-10257,49.0,98.03,4435.31,Two year,Credit card,Fiber optic,No,No,No,2.0,339.8,8.0,0
+TEL-10258,8.0,100.47,743.16,Month-to-month,Credit card,Fiber optic,Yes,No,Yes,1.0,257.9,3.0,1
+TEL-10259,13.0,19.0,250.59,One year,Electronic check,None,No,No,Yes,2.0,42.7,8.0,0
+TEL-10260,43.0,103.56,4218.5,Month-to-month,Mailed check,Fiber optic,Yes,Yes,Yes,3.0,246.8,8.0,1
+TEL-10261,58.0,62.48,,Month-to-month,Bank transfer,DSL,No,No,No,2.0,141.1,6.0,1
+TEL-10262,13.0,62.99,833.19,Two year,Credit card,DSL,No,Yes,No,1.0,80.7,8.0,0
+TEL-10263,22.0,100.75,,Month-to-month,Mailed check,Fiber optic,Yes,No,Yes,4.0,258.5,5.0,1
+TEL-10264,67.0,89.79,6136.66,Month-to-month,Electronic check,Fiber optic,No,Yes,Yes,2.0,410.5,7.0,0
+TEL-10265,72.0,55.9,3843.26,Month-to-month,Bank transfer,DSL,No,No,Yes,1.0,148.3,6.0,0
+TEL-10266,42.0,61.15,2492.9,One year,Electronic check,DSL,No,Yes,Yes,3.0,156.4,8.0,0
+TEL-10267,33.0,62.83,1930.87,Two year,Bank transfer,Fiber optic,No,No,No,2.0,209.4,5.0,0
+TEL-10268,25.0,95.24,2450.1,Two year,Mailed check,Fiber optic,Yes,Yes,Yes,1.0,287.2,5.0,0
+TEL-10269,45.0,47.65,2129.01,Month-to-month,Bank transfer,DSL,No,No,No,0.0,170.4,7.0,1
+TEL-10270,43.0,70.73,2997.61,Month-to-month,Credit card,Fiber optic,No,No,Yes,2.0,330.7,6.0,1
+TEL-10271,22.0,37.62,865.64,Month-to-month,Bank transfer,None,No,No,Yes,5.0,5.0,5.0,1
+TEL-10272,2.0,92.79,178.8,One year,Bank transfer,Fiber optic,No,Yes,Yes,1.0,331.4,6.0,1
+TEL-10273,11.0,87.72,999.47,Two year,,Fiber optic,No,Yes,Yes,1.0,340.2,,1
+TEL-10274,70.0,54.63,3875.95,One year,Credit card,DSL,No,Yes,Yes,2.0,215.6,8.0,0
+TEL-10275,31.0,56.81,1832.8,One year,Credit card,DSL,No,No,No,2.0,109.0,8.0,0
+TEL-10276,35.0,63.42,2304.08,Month-to-month,Electronic check,DSL,No,No,Yes,0.0,21.7,7.0,0
+TEL-10277,34.0,88.14,3143.1,Two year,Bank transfer,Fiber optic,Yes,Yes,Yes,0.0,265.2,10.0,0
+TEL-10278,57.0,23.95,1279.31,Month-to-month,Electronic check,None,No,No,Yes,2.0,5.0,8.0,0
+TEL-10279,5.0,68.25,349.26,Month-to-month,Credit card,DSL,No,Yes,Yes,1.0,185.5,7.0,0
+TEL-10280,6.0,43.61,268.09,Month-to-month,Bank transfer,DSL,Yes,No,No,3.0,5.0,6.0,1
+TEL-10281,20.0,89.45,1795.74,Month-to-month,Mailed check,Fiber optic,Yes,No,No,1.0,295.3,4.0,1
+TEL-10282,36.0,85.92,2957.8,Month-to-month,Electronic check,Fiber optic,Yes,No,Yes,1.0,398.4,4.0,1
+TEL-10283,49.0,52.73,2701.25,Month-to-month,Electronic check,DSL,No,No,No,4.0,145.4,6.0,0
+TEL-10284,36.0,77.23,2631.74,Month-to-month,Bank transfer,Fiber optic,No,No,No,2.0,369.3,6.0,1
+TEL-10285,32.0,55.31,1743.27,One year,Electronic check,DSL,No,No,No,2.0,54.7,8.0,0
+TEL-10286,68.0,114.27,7675.51,Month-to-month,Electronic check,Fiber optic,Yes,Yes,Yes,2.0,231.9,7.0,1
+TEL-10287,12.0,20.92,236.24,Month-to-month,Credit card,None,No,No,Yes,1.0,104.0,7.0,0
+TEL-10288,42.0,56.77,2417.55,Two year,Bank transfer,DSL,No,No,Yes,2.0,150.6,6.0,0
+TEL-10289,40.0,42.95,1600.41,One year,Electronic check,None,No,No,No,0.0,30.7,8.0,0
+TEL-10290,35.0,54.77,1936.32,One year,Electronic check,DSL,No,Yes,No,2.0,83.5,5.0,0
+TEL-10291,59.0,105.24,6397.42,Month-to-month,Credit card,Fiber optic,No,Yes,Yes,4.0,325.5,7.0,1
+TEL-10292,20.0,24.05,464.37,Two year,Bank transfer,None,No,No,Yes,0.0,5.0,5.0,0
+TEL-10293,69.0,70.93,4954.0,Month-to-month,Bank transfer,DSL,No,No,No,3.0,210.3,7.0,0
+TEL-10294,24.0,61.13,1379.65,Month-to-month,Electronic check,DSL,No,No,No,5.0,295.0,3.0,1
+TEL-10295,40.0,84.92,3498.61,Two year,Electronic check,Fiber optic,No,No,Yes,0.0,346.6,8.0,0
+TEL-10296,38.0,61.38,2434.52,Month-to-month,Electronic check,DSL,Yes,No,No,0.0,110.1,9.0,0
+TEL-10297,62.0,19.0,1107.14,One year,Bank transfer,None,No,No,Yes,2.0,5.0,8.0,0
+TEL-10298,32.0,54.72,1768.45,One year,Electronic check,DSL,No,No,Yes,0.0,52.4,6.0,0
+TEL-10299,21.0,104.52,2163.66,One year,Electronic check,Fiber optic,Yes,Yes,Yes,0.0,405.5,7.0,0
+TEL-10300,2.0,67.88,134.28,Month-to-month,Bank transfer,DSL,Yes,Yes,No,2.0,88.4,3.0,1
+TEL-10301,27.0,56.99,,Month-to-month,Credit card,DSL,No,Yes,No,3.0,124.6,3.0,1
+TEL-10302,60.0,21.62,1275.84,Month-to-month,Bank transfer,None,No,No,Yes,3.0,61.0,7.0,1
+TEL-10303,1.0,91.43,91.25,Month-to-month,Mailed check,Fiber optic,No,No,Yes,5.0,401.5,5.0,1
+TEL-10304,65.0,93.64,5782.37,Two year,Mailed check,Fiber optic,No,No,Yes,1.0,309.0,9.0,0
+TEL-10305,40.0,19.0,736.6,Month-to-month,Mailed check,None,No,No,Yes,8.0,5.0,5.0,0
+TEL-10306,11.0,47.65,541.18,One year,Electronic check,DSL,No,No,Yes,0.0,148.9,8.0,0
+TEL-10307,22.0,65.6,1348.36,Two year,Mailed check,DSL,Yes,No,Yes,3.0,110.5,6.0,0
+TEL-10308,40.0,96.51,3851.46,Two year,Mailed check,Fiber optic,No,No,Yes,1.0,288.4,6.0,0
+TEL-10309,23.0,100.89,2190.42,Month-to-month,Bank transfer,Fiber optic,Yes,No,Yes,4.0,342.7,4.0,1
+TEL-10310,8.0,42.11,347.0,Month-to-month,Credit card,DSL,No,No,Yes,2.0,155.2,4.0,0
+TEL-10311,48.0,87.49,4179.68,Two year,,Fiber optic,Yes,No,No,0.0,437.2,7.0,0
+TEL-10312,49.0,81.16,3867.06,One year,Electronic check,Fiber optic,Yes,No,Yes,1.0,344.1,8.0,0
+TEL-10313,9.0,51.46,441.13,Two year,Mailed check,DSL,No,No,No,2.0,208.3,7.0,0
+TEL-10314,21.0,69.24,1420.29,Two year,Electronic check,DSL,No,No,No,2.0,86.1,10.0,0
+TEL-10315,18.0,19.0,357.22,Two year,Mailed check,None,No,No,Yes,2.0,53.9,5.0,0
+TEL-10316,48.0,72.62,3437.65,Month-to-month,Electronic check,Fiber optic,No,Yes,Yes,0.0,280.2,7.0,0
+TEL-10317,53.0,82.13,4270.33,One year,Electronic check,Fiber optic,Yes,No,Yes,2.0,341.7,6.0,0
+TEL-10318,53.0,26.73,1440.8,Month-to-month,Bank transfer,None,No,No,Yes,1.0,62.9,7.0,0
+TEL-10319,68.0,95.9,,One year,Mailed check,Fiber optic,Yes,No,Yes,1.0,322.7,8.0,0
+TEL-10320,56.0,94.16,5144.12,Two year,,Fiber optic,Yes,No,Yes,2.0,452.4,9.0,0
+TEL-10321,24.0,107.17,2478.98,Month-to-month,Electronic check,Fiber optic,Yes,Yes,Yes,0.0,398.5,6.0,1
+TEL-10322,8.0,45.25,340.14,Month-to-month,Electronic check,DSL,Yes,No,Yes,2.0,209.7,5.0,1
+TEL-10323,45.0,35.29,1608.37,Month-to-month,Mailed check,None,No,No,Yes,2.0,67.0,6.0,0
+TEL-10324,66.0,51.04,3481.47,Two year,Electronic check,DSL,No,No,No,0.0,242.0,7.0,0
+TEL-10325,71.0,74.95,5522.21,Month-to-month,Electronic check,DSL,Yes,Yes,Yes,3.0,66.0,6.0,0
+TEL-10326,17.0,77.43,1361.73,Month-to-month,Credit card,Fiber optic,Yes,No,Yes,1.0,395.4,6.0,0
+TEL-10327,18.0,82.05,1445.49,Month-to-month,Electronic check,Fiber optic,No,No,No,4.0,265.5,5.0,1
+TEL-10328,3.0,64.24,184.42,Month-to-month,Electronic check,DSL,Yes,No,Yes,3.0,114.0,6.0,1
+TEL-10329,11.0,98.98,1091.97,Month-to-month,Bank transfer,Fiber optic,No,Yes,No,2.0,350.9,5.0,1
+TEL-10330,40.0,66.94,2795.71,Month-to-month,Mailed check,Fiber optic,No,No,Yes,3.0,387.8,6.0,1
+TEL-10331,40.0,82.29,3339.38,Month-to-month,Bank transfer,Fiber optic,No,No,Yes,6.0,256.6,2.0,1
+TEL-10332,27.0,71.69,1905.3,Month-to-month,Mailed check,Fiber optic,No,No,No,1.0,291.8,7.0,1
+TEL-10333,23.0,66.8,1551.07,Month-to-month,Credit card,DSL,Yes,No,Yes,3.0,150.4,5.0,1
+TEL-10334,60.0,75.38,4615.2,Month-to-month,Electronic check,DSL,Yes,Yes,Yes,1.0,134.7,8.0,0
+TEL-10335,34.0,94.23,3330.39,Month-to-month,Mailed check,Fiber optic,No,No,No,2.0,367.0,8.0,1
+TEL-10336,59.0,54.92,3302.55,One year,Bank transfer,DSL,No,Yes,No,0.0,334.0,9.0,0
+TEL-10337,70.0,68.81,4702.62,Month-to-month,Credit card,DSL,No,Yes,No,3.0,168.1,5.0,0
+TEL-10338,23.0,74.93,1646.82,Month-to-month,Mailed check,DSL,Yes,No,Yes,1.0,104.6,6.0,0
+TEL-10339,15.0,19.0,280.72,Month-to-month,Bank transfer,None,No,No,Yes,3.0,5.0,6.0,1
+TEL-10340,69.0,93.82,6231.88,Month-to-month,,Fiber optic,No,Yes,No,1.0,302.1,7.0,1
+TEL-10341,46.0,33.11,1587.88,Month-to-month,Electronic check,None,No,No,Yes,3.0,5.0,5.0,1
+TEL-10342,21.0,93.54,1936.91,Month-to-month,Electronic check,Fiber optic,Yes,Yes,Yes,2.0,345.7,7.0,0
+TEL-10343,45.0,76.5,3378.36,Two year,Bank transfer,Fiber optic,No,Yes,No,0.0,344.9,9.0,0
+TEL-10344,38.0,98.96,3629.86,Month-to-month,Electronic check,Fiber optic,Yes,No,Yes,0.0,294.5,7.0,1
+TEL-10345,66.0,48.6,,Month-to-month,Bank transfer,DSL,No,Yes,Yes,4.0,254.2,4.0,0
+TEL-10346,19.0,80.31,1506.98,Month-to-month,Electronic check,Fiber optic,No,No,Yes,1.0,279.6,7.0,1
+TEL-10347,72.0,87.62,5909.78,Month-to-month,Credit card,Fiber optic,No,Yes,Yes,3.0,313.4,6.0,0
+TEL-10348,68.0,66.8,4692.29,Month-to-month,Credit card,DSL,No,Yes,No,2.0,180.2,7.0,1
+TEL-10349,14.0,76.05,1029.22,Two year,Electronic check,Fiber optic,No,No,No,1.0,369.1,8.0,0
+TEL-10350,12.0,89.5,1048.48,Two year,Electronic check,Fiber optic,Yes,Yes,Yes,0.0,390.3,5.0,0
+TEL-10351,39.0,90.94,3357.75,Month-to-month,Electronic check,Fiber optic,Yes,No,Yes,2.0,343.6,6.0,1
+TEL-10352,4.0,91.56,363.29,Month-to-month,Credit card,Fiber optic,No,No,Yes,2.0,377.8,6.0,1
+TEL-10353,22.0,111.73,2485.76,Month-to-month,Electronic check,Fiber optic,Yes,No,Yes,2.0,283.4,7.0,1
+TEL-10354,32.0,75.68,2505.44,Month-to-month,Mailed check,Fiber optic,Yes,No,Yes,6.0,370.5,5.0,1
+TEL-10355,70.0,99.0,6422.09,One year,Mailed check,Fiber optic,Yes,Yes,No,2.0,369.8,5.0,0
+TEL-10356,72.0,51.68,3894.11,Month-to-month,Credit card,DSL,Yes,No,Yes,4.0,228.2,8.0,0
+TEL-10357,11.0,33.68,374.74,Month-to-month,Mailed check,None,No,No,Yes,0.0,5.0,7.0,1
+TEL-10358,65.0,53.08,3301.7,Two year,Mailed check,DSL,Yes,No,No,0.0,95.1,7.0,0
+TEL-10359,7.0,53.59,355.09,Month-to-month,Credit card,DSL,No,Yes,Yes,3.0,190.3,4.0,1
+TEL-10360,54.0,19.0,983.41,Month-to-month,Electronic check,None,No,No,No,2.0,5.0,7.0,0
+TEL-10361,61.0,23.28,1468.14,One year,Credit card,None,No,No,Yes,1.0,52.1,9.0,0
+TEL-10362,65.0,63.07,3926.88,Month-to-month,Electronic check,DSL,No,Yes,Yes,2.0,203.3,6.0,0
+TEL-10363,17.0,28.6,476.56,Month-to-month,Mailed check,None,No,No,No,0.0,5.0,8.0,0
+TEL-10364,65.0,23.95,1575.04,Month-to-month,Credit card,None,No,No,Yes,0.0,5.0,5.0,0
+TEL-10365,9.0,47.37,440.55,Two year,Bank transfer,DSL,No,Yes,Yes,2.0,85.9,5.0,0
+TEL-10366,38.0,66.91,2556.85,Month-to-month,Bank transfer,DSL,No,Yes,Yes,2.0,116.3,3.0,1
+TEL-10367,34.0,89.5,3097.48,Month-to-month,Electronic check,Fiber optic,Yes,No,No,3.0,292.9,5.0,1
+TEL-10368,23.0,107.04,2320.44,Month-to-month,Mailed check,Fiber optic,Yes,Yes,Yes,1.0,282.4,9.0,0
+TEL-10369,2.0,55.28,114.33,Month-to-month,Mailed check,DSL,Yes,No,Yes,4.0,104.4,7.0,1
+TEL-10370,56.0,44.78,2396.95,One year,Mailed check,DSL,No,Yes,No,1.0,130.1,9.0,0
+TEL-10371,25.0,81.68,1912.72,Month-to-month,Mailed check,Fiber optic,No,No,No,1.0,304.4,6.0,1
+TEL-10372,48.0,72.31,3633.71,One year,Electronic check,DSL,No,Yes,Yes,2.0,248.1,7.0,0
+TEL-10373,30.0,55.53,1576.3,One year,Electronic check,DSL,No,No,Yes,1.0,123.3,8.0,0
+TEL-10374,27.0,22.1,559.56,Two year,Electronic check,None,No,No,Yes,0.0,43.9,6.0,0
+TEL-10375,64.0,79.73,5109.78,Month-to-month,Mailed check,Fiber optic,No,Yes,Yes,2.0,288.3,6.0,1
+TEL-10376,7.0,112.7,758.49,Two year,Electronic check,Fiber optic,Yes,Yes,Yes,1.0,287.6,9.0,0
+TEL-10377,54.0,50.22,2541.94,One year,Credit card,DSL,No,Yes,Yes,2.0,51.3,6.0,0
+TEL-10378,54.0,19.0,1024.1,Month-to-month,Bank transfer,None,No,No,Yes,1.0,5.0,6.0,0
+TEL-10379,28.0,29.42,839.14,One year,Electronic check,None,No,No,Yes,0.0,5.0,8.0,1
+TEL-10380,19.0,19.0,369.34,Two year,Bank transfer,None,No,No,No,2.0,35.1,7.0,0
+TEL-10381,1.0,36.11,33.95,Month-to-month,Credit card,None,No,No,Yes,2.0,84.2,5.0,1
+TEL-10382,68.0,95.93,6473.62,Two year,Electronic check,Fiber optic,Yes,No,No,2.0,221.7,8.0,0
+TEL-10383,69.0,90.54,6408.3,Month-to-month,Electronic check,Fiber optic,No,No,No,3.0,289.8,8.0,0
+TEL-10384,18.0,101.3,1715.71,One year,Electronic check,Fiber optic,Yes,Yes,Yes,1.0,244.8,10.0,0
+TEL-10385,3.0,66.47,188.84,Two year,Electronic check,DSL,Yes,Yes,No,1.0,130.5,7.0,0
+TEL-10386,9.0,19.0,157.37,Month-to-month,Bank transfer,None,No,No,No,3.0,84.2,5.0,1
+TEL-10387,5.0,86.67,428.24,Two year,Credit card,Fiber optic,No,Yes,Yes,0.0,295.4,10.0,0
+TEL-10388,60.0,44.74,2537.59,Month-to-month,Electronic check,DSL,No,No,No,3.0,142.4,6.0,1
+TEL-10389,65.0,94.62,6237.34,Two year,Bank transfer,Fiber optic,Yes,No,Yes,2.0,400.0,6.0,0
+TEL-10390,12.0,97.66,1224.76,One year,Electronic check,Fiber optic,Yes,No,No,1.0,345.2,8.0,1
+TEL-10391,54.0,104.03,5320.66,Month-to-month,Bank transfer,Fiber optic,Yes,No,Yes,0.0,278.2,9.0,1
+TEL-10392,13.0,93.53,1221.22,Month-to-month,,Fiber optic,Yes,No,Yes,1.0,328.7,,0
+TEL-10393,27.0,32.78,838.63,Month-to-month,Mailed check,None,No,No,Yes,2.0,5.0,6.0,1
+TEL-10394,44.0,85.18,3456.86,Month-to-month,Electronic check,Fiber optic,No,Yes,No,2.0,343.1,4.0,1
+TEL-10395,52.0,19.46,1030.75,Month-to-month,,None,No,No,Yes,3.0,53.3,6.0,0
+TEL-10396,63.0,64.5,3967.69,Month-to-month,Credit card,DSL,No,Yes,Yes,2.0,69.8,9.0,1
+TEL-10397,4.0,84.33,351.85,Month-to-month,Electronic check,Fiber optic,No,Yes,Yes,3.0,329.6,3.0,1
+TEL-10398,15.0,92.56,1373.76,Month-to-month,Electronic check,Fiber optic,Yes,No,Yes,1.0,313.5,6.0,1
+TEL-10399,21.0,19.0,375.25,One year,Electronic check,None,No,No,No,1.0,55.0,7.0,0
+TEL-10400,23.0,79.62,1791.83,One year,Bank transfer,Fiber optic,No,Yes,No,0.0,365.7,7.0,0
+TEL-10401,72.0,30.04,2046.9,One year,Bank transfer,None,No,No,Yes,0.0,51.3,10.0,0
+TEL-10402,56.0,96.42,5583.88,Month-to-month,Credit card,Fiber optic,No,Yes,Yes,2.0,303.3,7.0,1
+TEL-10403,24.0,44.64,1081.88,Two year,Bank transfer,DSL,No,No,Yes,0.0,196.3,9.0,1
+TEL-10404,70.0,30.37,2050.14,One year,Credit card,None,No,No,Yes,0.0,5.0,8.0,1
+TEL-10405,36.0,76.94,2738.31,Month-to-month,Credit card,Fiber optic,No,No,No,0.0,247.4,5.0,1
+TEL-10406,37.0,88.16,3284.86,Month-to-month,Electronic check,Fiber optic,No,Yes,No,1.0,144.3,7.0,1
+TEL-10407,32.0,37.46,1224.82,One year,Bank transfer,None,No,No,Yes,4.0,21.1,6.0,0
+TEL-10408,11.0,103.67,1061.02,Month-to-month,Electronic check,Fiber optic,Yes,Yes,Yes,0.0,274.8,9.0,1
+TEL-10409,68.0,103.56,6499.33,Month-to-month,Electronic check,Fiber optic,Yes,Yes,Yes,2.0,341.9,10.0,0
+TEL-10410,2.0,108.13,202.18,Two year,Credit card,Fiber optic,Yes,No,Yes,0.0,211.6,10.0,0
+TEL-10411,13.0,89.31,1127.77,Month-to-month,Bank transfer,Fiber optic,Yes,Yes,Yes,1.0,284.4,5.0,1
+TEL-10412,17.0,50.63,844.07,Month-to-month,Credit card,DSL,No,Yes,No,4.0,170.9,6.0,0
+TEL-10413,21.0,47.14,928.31,Two year,Mailed check,DSL,No,No,Yes,0.0,88.4,9.0,1
+TEL-10414,10.0,85.58,833.08,One year,Mailed check,Fiber optic,No,Yes,No,0.0,342.5,9.0,0
+TEL-10415,2.0,19.0,37.14,Month-to-month,Mailed check,None,No,No,Yes,2.0,5.0,5.0,1
+TEL-10416,49.0,80.03,3663.37,Two year,Electronic check,Fiber optic,No,No,Yes,1.0,318.2,,0
+TEL-10417,70.0,90.83,6607.12,Two year,Electronic check,Fiber optic,Yes,Yes,Yes,0.0,352.7,9.0,0
+TEL-10418,9.0,69.45,623.73,Month-to-month,Mailed check,DSL,Yes,No,Yes,4.0,197.4,5.0,1
+TEL-10419,22.0,27.35,583.96,One year,Electronic check,None,No,No,Yes,2.0,30.1,5.0,0
+TEL-10420,37.0,84.29,3074.75,Month-to-month,Credit card,Fiber optic,Yes,No,Yes,2.0,275.2,7.0,0
+TEL-10421,67.0,101.6,6540.67,Month-to-month,Electronic check,Fiber optic,Yes,Yes,No,5.0,294.8,5.0,1
+TEL-10422,50.0,66.87,3447.36,One year,Electronic check,DSL,No,Yes,Yes,1.0,180.0,9.0,0
+TEL-10423,56.0,19.0,1058.42,Month-to-month,Bank transfer,None,No,No,No,4.0,5.0,,0
+TEL-10424,42.0,77.32,3196.57,One year,Electronic check,Fiber optic,No,No,No,0.0,310.2,9.0,0
+TEL-10425,31.0,68.86,2216.66,Two year,Credit card,Fiber optic,Yes,No,Yes,0.0,298.8,8.0,0
+TEL-10426,15.0,43.64,673.54,Month-to-month,Bank transfer,DSL,No,No,Yes,1.0,139.3,7.0,1
+TEL-10427,63.0,74.95,4843.03,One year,Electronic check,Fiber optic,No,No,Yes,1.0,264.5,8.0,0
+TEL-10428,58.0,90.7,4994.04,Month-to-month,Bank transfer,Fiber optic,Yes,No,Yes,1.0,218.1,5.0,0
+TEL-10429,2.0,73.02,137.26,Two year,Bank transfer,Fiber optic,No,No,No,0.0,348.6,8.0,0
+TEL-10430,52.0,77.12,4049.19,Month-to-month,Bank transfer,Fiber optic,No,No,No,2.0,373.0,6.0,0
+TEL-10431,7.0,42.36,290.86,One year,Credit card,DSL,No,No,Yes,0.0,46.4,6.0,0
+TEL-10432,54.0,25.63,,One year,Bank transfer,None,No,No,Yes,0.0,45.3,7.0,0
+TEL-10433,60.0,58.04,3548.15,Month-to-month,Bank transfer,DSL,No,No,No,1.0,204.6,8.0,0
+TEL-10434,10.0,65.82,630.81,One year,Electronic check,DSL,Yes,No,No,0.0,177.8,8.0,0
+TEL-10435,32.0,24.12,738.65,One year,Bank transfer,None,No,No,Yes,1.0,5.0,5.0,0
+TEL-10436,9.0,75.36,667.26,One year,Credit card,Fiber optic,Yes,No,No,1.0,268.1,7.0,1
+TEL-10437,41.0,82.11,3216.91,One year,Bank transfer,Fiber optic,No,Yes,Yes,1.0,324.5,10.0,0
+TEL-10438,67.0,20.13,1357.81,Two year,Bank transfer,None,No,No,Yes,0.0,38.6,8.0,0
+TEL-10439,6.0,92.17,562.46,Month-to-month,Mailed check,Fiber optic,Yes,Yes,Yes,4.0,325.3,4.0,1
+TEL-10440,29.0,62.71,1784.7,Month-to-month,Bank transfer,DSL,Yes,No,Yes,3.0,135.1,7.0,0
+TEL-10441,71.0,67.54,4862.93,Month-to-month,Credit card,DSL,No,No,No,0.0,85.5,9.0,0
+TEL-10442,22.0,89.71,1946.69,Two year,Electronic check,Fiber optic,No,No,Yes,1.0,343.2,9.0,0
+TEL-10443,10.0,50.62,512.62,Month-to-month,Electronic check,DSL,No,Yes,Yes,3.0,170.9,,1
+TEL-10444,36.0,96.44,3295.63,Month-to-month,Mailed check,Fiber optic,Yes,No,Yes,3.0,331.0,8.0,0
+TEL-10445,37.0,96.08,3612.02,Month-to-month,Mailed check,Fiber optic,Yes,No,Yes,0.0,326.1,,1
+TEL-10446,48.0,52.34,2544.9,Two year,Bank transfer,DSL,No,Yes,Yes,1.0,237.4,10.0,0
+TEL-10447,23.0,104.06,2284.86,Month-to-month,Electronic check,Fiber optic,Yes,Yes,Yes,1.0,285.7,5.0,1
+TEL-10448,69.0,58.48,,One year,Mailed check,DSL,No,Yes,No,5.0,215.5,4.0,0
+TEL-10449,38.0,19.0,744.52,Month-to-month,Bank transfer,None,No,No,Yes,5.0,5.0,5.0,1
+TEL-10450,21.0,28.32,566.43,Two year,Bank transfer,None,No,No,No,4.0,86.0,6.0,0
+TEL-10451,70.0,84.06,5976.45,Month-to-month,Bank transfer,Fiber optic,No,No,Yes,1.0,387.8,9.0,0
+TEL-10452,67.0,79.84,5584.73,Month-to-month,Bank transfer,Fiber optic,No,No,No,1.0,303.9,9.0,0
+TEL-10453,36.0,89.64,3332.28,Two year,Bank transfer,Fiber optic,Yes,No,No,0.0,411.4,8.0,0
+TEL-10454,2.0,75.17,146.16,Two year,Credit card,Fiber optic,No,No,Yes,0.0,345.8,7.0,0
+TEL-10455,43.0,29.8,1280.04,Month-to-month,Bank transfer,None,No,No,Yes,2.0,5.0,7.0,1
+TEL-10456,40.0,81.59,3423.29,Month-to-month,Mailed check,Fiber optic,No,No,No,3.0,299.4,6.0,1
+TEL-10457,11.0,97.58,1066.83,One year,Bank transfer,Fiber optic,Yes,Yes,Yes,2.0,382.3,6.0,1
+TEL-10458,46.0,27.39,1177.99,Two year,Electronic check,None,No,No,No,2.0,75.8,9.0,0
+TEL-10459,61.0,71.03,4011.79,Month-to-month,Electronic check,Fiber optic,No,No,Yes,4.0,261.8,8.0,1
+TEL-10460,8.0,81.5,666.83,Month-to-month,Mailed check,Fiber optic,Yes,No,Yes,3.0,312.3,7.0,1
+TEL-10461,53.0,69.01,3566.35,One year,Credit card,Fiber optic,Yes,No,Yes,1.0,331.2,8.0,0
+TEL-10462,11.0,59.37,621.78,One year,Bank transfer,DSL,No,No,No,0.0,117.1,5.0,1
+TEL-10463,54.0,56.48,2943.77,Two year,Electronic check,DSL,Yes,Yes,Yes,1.0,274.7,8.0,0
+TEL-10464,31.0,83.26,2628.7,One year,Bank transfer,Fiber optic,No,No,No,0.0,332.9,7.0,0
+TEL-10465,1.0,27.52,26.98,Month-to-month,Electronic check,None,No,No,No,4.0,21.6,4.0,0
+TEL-10466,70.0,29.72,2148.86,Two year,Bank transfer,None,No,No,Yes,1.0,90.5,8.0,0
+TEL-10467,12.0,19.0,231.54,Two year,Credit card,None,No,No,Yes,1.0,5.0,7.0,1
+TEL-10468,43.0,81.38,3662.49,Two year,Bank transfer,Fiber optic,No,No,Yes,0.0,375.4,7.0,0
+TEL-10469,14.0,97.87,1418.83,Month-to-month,Bank transfer,Fiber optic,No,No,Yes,3.0,228.3,4.0,1
+TEL-10470,68.0,40.29,2611.2,Month-to-month,Electronic check,None,No,No,No,2.0,5.0,9.0,0
+TEL-10471,54.0,91.38,4962.54,One year,Mailed check,Fiber optic,No,No,Yes,1.0,377.7,7.0,0
+TEL-10472,58.0,57.21,3061.59,Month-to-month,Credit card,DSL,No,No,Yes,4.0,231.4,6.0,0
+TEL-10473,32.0,44.45,1491.88,Two year,Bank transfer,DSL,No,No,No,1.0,102.5,9.0,0
+TEL-10474,34.0,94.83,3075.68,Month-to-month,Mailed check,Fiber optic,No,Yes,Yes,6.0,271.1,6.0,1
+TEL-10475,46.0,58.5,2708.29,One year,Mailed check,DSL,No,Yes,Yes,2.0,176.2,9.0,0
+TEL-10476,57.0,29.33,1722.62,Two year,Electronic check,None,No,No,Yes,0.0,5.0,9.0,0
+TEL-10477,61.0,47.99,2754.27,Month-to-month,Electronic check,DSL,No,No,Yes,3.0,130.2,7.0,1
+TEL-10478,2.0,80.36,165.58,Month-to-month,Electronic check,Fiber optic,No,No,No,1.0,368.2,8.0,1
+TEL-10479,48.0,25.56,1130.68,One year,Mailed check,None,No,No,Yes,0.0,5.0,9.0,0
+TEL-10480,8.0,64.34,503.12,One year,Credit card,DSL,Yes,No,Yes,2.0,36.9,4.0,0
+TEL-10481,21.0,64.69,1333.17,Month-to-month,Mailed check,DSL,No,Yes,Yes,1.0,73.4,6.0,0
+TEL-10482,60.0,19.0,1104.24,One year,Electronic check,None,No,No,Yes,2.0,25.5,9.0,0
+TEL-10483,19.0,49.24,932.03,Two year,Electronic check,DSL,Yes,No,No,0.0,42.5,7.0,0
+TEL-10484,58.0,111.44,6715.14,Month-to-month,Electronic check,Fiber optic,Yes,Yes,Yes,4.0,303.7,8.0,1
+TEL-10485,34.0,113.65,3719.23,Month-to-month,Credit card,Fiber optic,Yes,No,No,1.0,243.4,7.0,1
+TEL-10486,17.0,86.25,1459.36,Month-to-month,Mailed check,Fiber optic,No,No,No,3.0,410.2,5.0,1
+TEL-10487,25.0,41.42,1070.78,Month-to-month,Bank transfer,DSL,No,No,Yes,0.0,264.1,8.0,0
+TEL-10488,39.0,46.65,1856.63,Month-to-month,Credit card,DSL,No,No,No,1.0,86.8,7.0,0
+TEL-10489,56.0,72.84,3774.32,Month-to-month,Electronic check,DSL,Yes,Yes,Yes,2.0,159.1,7.0,0
+TEL-10490,44.0,100.74,4621.22,One year,Bank transfer,Fiber optic,No,Yes,No,1.0,267.2,9.0,0
+TEL-10491,68.0,56.48,3556.68,Month-to-month,Credit card,DSL,Yes,Yes,Yes,3.0,128.0,5.0,0
+TEL-10492,63.0,22.82,1432.68,Two year,Mailed check,None,No,No,Yes,0.0,124.2,9.0,0
+TEL-10493,55.0,83.86,4588.3,Month-to-month,Electronic check,Fiber optic,No,No,Yes,3.0,294.3,7.0,1
+TEL-10494,44.0,68.21,3067.96,Month-to-month,Credit card,DSL,No,Yes,Yes,3.0,129.3,6.0,0
+TEL-10495,21.0,56.74,1119.21,One year,Credit card,DSL,No,Yes,No,0.0,93.2,10.0,0
+TEL-10496,30.0,45.14,1277.44,Two year,Mailed check,DSL,No,Yes,Yes,0.0,208.0,6.0,0
+TEL-10497,9.0,87.9,805.16,Month-to-month,Bank transfer,Fiber optic,No,No,Yes,2.0,140.5,3.0,1
+TEL-10498,27.0,64.69,1640.85,Month-to-month,Electronic check,DSL,No,No,Yes,3.0,120.6,7.0,1
+TEL-10499,67.0,23.22,,Month-to-month,Credit card,None,No,No,No,4.0,22.5,7.0,0
+TEL-10500,31.0,65.85,2072.2,Month-to-month,Mailed check,DSL,Yes,No,No,3.0,108.6,,0
+TEL-10501,9.0,19.49,176.23,Month-to-month,Electronic check,None,No,No,Yes,5.0,72.5,5.0,1
+TEL-10502,47.0,19.0,846.01,Month-to-month,Bank transfer,None,No,No,Yes,1.0,91.1,8.0,0
+TEL-10503,70.0,99.75,6699.81,Month-to-month,Credit card,Fiber optic,Yes,No,Yes,1.0,242.3,6.0,1
+TEL-10504,63.0,63.68,,Month-to-month,Credit card,DSL,No,Yes,No,2.0,260.1,6.0,0
+TEL-10505,20.0,58.66,1147.77,Two year,Electronic check,DSL,No,No,No,0.0,66.7,8.0,1
+TEL-10506,33.0,38.27,1169.18,One year,Electronic check,None,No,No,Yes,0.0,95.9,9.0,1
+TEL-10507,39.0,79.98,2958.72,Month-to-month,Credit card,Fiber optic,Yes,No,No,3.0,328.2,4.0,1
+TEL-10508,18.0,84.76,1471.54,Month-to-month,Credit card,Fiber optic,Yes,No,Yes,2.0,292.3,6.0,1
+TEL-10509,20.0,25.5,535.47,Month-to-month,Mailed check,None,No,No,No,4.0,5.0,5.0,0
+TEL-10510,18.0,84.64,1461.59,Month-to-month,Bank transfer,Fiber optic,Yes,No,Yes,3.0,318.2,6.0,1
+TEL-10511,72.0,67.44,4483.89,One year,Mailed check,DSL,No,Yes,Yes,0.0,156.5,9.0,0
+TEL-10512,54.0,80.22,4274.18,Two year,Mailed check,Fiber optic,No,No,Yes,0.0,269.4,8.0,0
+TEL-10513,61.0,19.0,1078.88,Two year,Electronic check,None,No,No,Yes,1.0,12.1,10.0,0
+TEL-10514,59.0,24.62,1388.13,Two year,Electronic check,None,No,No,No,0.0,5.0,8.0,0
+TEL-10515,70.0,91.62,6727.72,Two year,Electronic check,Fiber optic,Yes,No,Yes,0.0,253.2,9.0,0
+TEL-10516,8.0,76.88,622.18,Two year,Credit card,DSL,Yes,Yes,No,3.0,100.0,4.0,0
+TEL-10517,64.0,85.73,5083.92,Month-to-month,Electronic check,Fiber optic,No,No,No,4.0,256.8,5.0,1
+TEL-10518,5.0,66.38,324.71,Month-to-month,Electronic check,DSL,Yes,No,No,0.0,121.9,7.0,1
+TEL-10519,35.0,71.04,2342.97,Month-to-month,Mailed check,DSL,Yes,Yes,No,4.0,168.8,6.0,1
+TEL-10520,43.0,22.21,893.89,One year,Electronic check,None,No,No,Yes,0.0,31.6,9.0,0
+TEL-10521,26.0,83.2,,Month-to-month,Electronic check,Fiber optic,Yes,No,Yes,2.0,428.6,7.0,0
+TEL-10522,11.0,84.74,918.84,Two year,Bank transfer,Fiber optic,No,No,Yes,0.0,198.4,10.0,1
+TEL-10523,14.0,50.84,723.56,One year,Mailed check,DSL,No,No,Yes,1.0,170.8,6.0,0
+TEL-10524,60.0,70.05,4354.31,One year,Bank transfer,DSL,No,No,No,1.0,145.4,6.0,0
+TEL-10525,23.0,66.75,1461.66,Month-to-month,Credit card,DSL,No,No,Yes,3.0,189.9,4.0,1
+TEL-10526,23.0,94.01,2248.7,Month-to-month,Electronic check,Fiber optic,No,Yes,Yes,4.0,359.4,4.0,1
+TEL-10527,67.0,85.6,5662.59,Month-to-month,Credit card,Fiber optic,No,No,Yes,1.0,310.9,6.0,0
+TEL-10528,11.0,23.16,242.95,Two year,Credit card,None,No,No,Yes,0.0,34.5,8.0,0
+TEL-10529,66.0,70.02,4759.74,One year,Credit card,Fiber optic,No,No,No,1.0,279.1,10.0,0
+TEL-10530,67.0,87.95,5448.46,One year,Bank transfer,Fiber optic,Yes,No,Yes,1.0,353.8,10.0,0
+TEL-10531,44.0,24.96,1090.26,Month-to-month,Bank transfer,None,No,No,No,2.0,5.0,7.0,1
+TEL-10532,12.0,92.18,1121.44,Month-to-month,Bank transfer,Fiber optic,Yes,No,No,5.0,362.7,7.0,1
+TEL-10533,12.0,66.46,762.75,Month-to-month,Bank transfer,DSL,Yes,No,No,1.0,143.7,6.0,0
+TEL-10534,21.0,98.75,2140.64,One year,Electronic check,Fiber optic,Yes,No,Yes,2.0,293.2,,0
+TEL-10535,42.0,19.0,759.09,One year,Credit card,None,No,No,No,1.0,12.2,9.0,0
+TEL-10536,12.0,61.51,759.66,Month-to-month,Bank transfer,DSL,Yes,Yes,Yes,3.0,136.2,3.0,1
+TEL-10537,33.0,37.78,1159.73,Two year,Credit card,None,No,No,Yes,0.0,96.4,7.0,0
+TEL-10538,9.0,89.32,756.28,Month-to-month,Mailed check,Fiber optic,No,No,No,2.0,497.8,6.0,1
+TEL-10539,39.0,58.29,2204.04,Two year,Electronic check,DSL,Yes,No,No,1.0,212.1,8.0,0
+TEL-10540,2.0,52.98,109.25,Month-to-month,Mailed check,DSL,No,No,Yes,3.0,113.9,5.0,1
+TEL-10541,52.0,89.02,4345.72,Month-to-month,Mailed check,Fiber optic,Yes,No,No,0.0,354.6,6.0,1
+TEL-10542,4.0,82.3,340.33,Two year,Mailed check,Fiber optic,No,No,Yes,2.0,357.0,7.0,0
+TEL-10543,15.0,100.49,1431.78,Month-to-month,Electronic check,Fiber optic,Yes,Yes,Yes,1.0,269.1,8.0,0
+TEL-10544,13.0,48.08,611.81,Month-to-month,Electronic check,None,No,No,No,4.0,5.0,5.0,1
+TEL-10545,60.0,55.8,3233.68,Month-to-month,Mailed check,DSL,No,No,Yes,1.0,141.5,6.0,0
+TEL-10546,4.0,66.29,248.02,Month-to-month,Mailed check,DSL,No,Yes,No,1.0,189.4,4.0,0
+TEL-10547,31.0,43.98,1421.68,One year,Credit card,DSL,No,Yes,Yes,0.0,56.4,7.0,0
+TEL-10548,43.0,49.39,2074.85,Two year,Electronic check,DSL,No,No,No,0.0,105.4,9.0,0
+TEL-10549,38.0,65.67,2519.77,Two year,Electronic check,DSL,No,No,No,3.0,176.5,7.0,0
+TEL-10550,50.0,85.82,4268.62,Month-to-month,Electronic check,Fiber optic,No,No,No,3.0,322.3,5.0,1
+TEL-10551,58.0,26.3,1502.86,Month-to-month,Mailed check,DSL,Yes,Yes,Yes,1.0,222.9,4.0,0
+TEL-10552,29.0,96.4,2796.03,Month-to-month,,Fiber optic,Yes,No,No,5.0,242.4,5.0,1
+TEL-10553,60.0,42.22,2626.38,Month-to-month,Bank transfer,None,No,No,Yes,3.0,154.4,5.0,1
+TEL-10554,23.0,19.0,441.77,Month-to-month,Credit card,None,No,No,No,3.0,5.0,6.0,1
+TEL-10555,71.0,96.43,6772.74,Two year,Electronic check,Fiber optic,No,No,Yes,1.0,208.4,8.0,0
+TEL-10556,37.0,41.67,1547.76,Two year,Bank transfer,DSL,Yes,Yes,Yes,1.0,141.8,6.0,0
+TEL-10557,53.0,90.91,4812.6,One year,Electronic check,Fiber optic,No,No,No,1.0,257.6,8.0,0
+TEL-10558,64.0,23.92,1494.61,Month-to-month,Electronic check,None,No,No,Yes,2.0,22.9,10.0,0
+TEL-10559,58.0,19.0,1103.34,Month-to-month,Mailed check,None,No,No,Yes,1.0,20.9,8.0,0
+TEL-10560,62.0,28.24,1711.77,Month-to-month,Electronic check,None,No,No,No,2.0,14.2,7.0,0
+TEL-10561,39.0,100.93,4009.05,Month-to-month,Bank transfer,Fiber optic,Yes,No,Yes,3.0,273.7,6.0,1
+TEL-10562,4.0,99.46,416.12,Month-to-month,Bank transfer,Fiber optic,Yes,Yes,Yes,3.0,343.8,3.0,1
+TEL-10563,36.0,87.56,3293.32,Month-to-month,Bank transfer,Fiber optic,No,No,Yes,0.0,302.5,6.0,0
+TEL-10564,14.0,78.09,1122.45,Month-to-month,Mailed check,Fiber optic,No,No,Yes,2.0,380.7,2.0,1
+TEL-10565,65.0,72.32,4692.47,Two year,Bank transfer,Fiber optic,Yes,No,Yes,0.0,310.1,10.0,0
+TEL-10566,18.0,102.57,1878.41,Month-to-month,Mailed check,Fiber optic,Yes,Yes,Yes,2.0,266.9,8.0,1
+TEL-10567,17.0,40.62,651.28,Two year,Electronic check,None,No,No,Yes,2.0,5.0,7.0,0
+TEL-10568,18.0,92.73,1639.55,Month-to-month,Electronic check,Fiber optic,No,No,Yes,3.0,310.5,6.0,1
+TEL-10569,47.0,71.12,3187.04,One year,Bank transfer,Fiber optic,Yes,No,Yes,0.0,250.2,6.0,0
+TEL-10570,42.0,19.0,734.52,Month-to-month,Credit card,None,No,No,No,2.0,5.0,6.0,1
+TEL-10571,69.0,45.96,3316.09,Month-to-month,Electronic check,DSL,No,No,No,3.0,174.0,9.0,0
+TEL-10572,30.0,46.87,1451.52,Month-to-month,Bank transfer,DSL,Yes,No,Yes,1.0,47.2,7.0,0
+TEL-10573,21.0,54.42,1127.71,Month-to-month,Bank transfer,DSL,No,No,Yes,4.0,222.7,4.0,1
+TEL-10574,4.0,27.74,105.75,Two year,Credit card,None,No,No,No,1.0,33.8,5.0,0
+TEL-10575,1.0,40.41,40.82,Month-to-month,Mailed check,DSL,No,No,Yes,2.0,142.6,7.0,1
+TEL-10576,27.0,61.38,1618.35,One year,Bank transfer,DSL,No,No,Yes,1.0,88.1,8.0,0
+TEL-10577,67.0,67.71,4647.42,Month-to-month,Bank transfer,DSL,Yes,No,Yes,2.0,187.0,5.0,0
+TEL-10578,38.0,76.79,3063.74,Month-to-month,,Fiber optic,No,No,Yes,2.0,319.8,5.0,0
+TEL-10579,65.0,80.36,5042.57,Month-to-month,Electronic check,Fiber optic,No,No,No,4.0,282.3,4.0,1
+TEL-10580,8.0,35.48,270.15,Month-to-month,Credit card,DSL,No,No,No,1.0,156.0,6.0,1
+TEL-10581,7.0,86.84,580.38,Two year,Electronic check,Fiber optic,Yes,No,No,0.0,227.4,8.0,0
+TEL-10582,61.0,60.07,3415.59,Two year,Credit card,DSL,No,Yes,Yes,0.0,55.1,8.0,0
+TEL-10583,8.0,83.6,649.56,One year,Electronic check,Fiber optic,No,No,Yes,3.0,258.4,7.0,1
+TEL-10584,4.0,85.6,315.78,Month-to-month,Electronic check,Fiber optic,No,No,Yes,3.0,339.2,5.0,1
+TEL-10585,30.0,92.32,2589.22,Month-to-month,Electronic check,Fiber optic,Yes,No,Yes,2.0,319.8,8.0,1
+TEL-10586,67.0,21.49,1375.5,Two year,Mailed check,None,No,No,Yes,2.0,82.7,8.0,0
+TEL-10587,50.0,90.72,4267.39,Month-to-month,Electronic check,Fiber optic,No,Yes,No,2.0,269.4,10.0,1
+TEL-10588,8.0,69.52,564.6,Month-to-month,Electronic check,DSL,No,Yes,Yes,2.0,176.6,5.0,1
+TEL-10589,61.0,23.09,1315.15,Month-to-month,Mailed check,None,No,No,No,2.0,18.7,6.0,0
+TEL-10590,61.0,93.02,5859.08,Two year,Mailed check,Fiber optic,Yes,No,Yes,0.0,268.1,7.0,0
+TEL-10591,58.0,66.23,3644.45,One year,Bank transfer,DSL,Yes,Yes,Yes,1.0,166.2,8.0,0
+TEL-10592,65.0,75.86,4606.04,One year,Credit card,Fiber optic,No,No,No,2.0,316.4,6.0,0
+TEL-10593,18.0,86.97,1442.28,Two year,Bank transfer,Fiber optic,No,No,No,1.0,285.4,8.0,1
+TEL-10594,71.0,56.73,4080.1,Month-to-month,Electronic check,DSL,Yes,No,Yes,1.0,147.3,5.0,0
+TEL-10595,24.0,27.67,633.11,Two year,Electronic check,None,No,No,Yes,0.0,17.9,8.0,0
+TEL-10596,58.0,82.27,4705.98,Month-to-month,Credit card,Fiber optic,No,No,Yes,1.0,311.5,,0
+TEL-10597,42.0,65.11,2555.53,One year,Electronic check,DSL,Yes,Yes,Yes,2.0,122.3,7.0,0
+TEL-10598,57.0,86.88,5190.3,Month-to-month,Mailed check,Fiber optic,Yes,No,Yes,3.0,248.2,7.0,0
+TEL-10599,46.0,55.17,2376.16,Two year,Credit card,DSL,No,Yes,Yes,1.0,149.1,,0
+TEL-10600,47.0,44.36,2029.77,Month-to-month,Credit card,DSL,No,Yes,No,5.0,100.9,4.0,0
+TEL-10601,45.0,71.64,3322.82,Month-to-month,Mailed check,DSL,Yes,Yes,Yes,1.0,88.9,7.0,0
+TEL-10602,57.0,56.2,3049.11,Month-to-month,Bank transfer,DSL,No,No,No,4.0,131.8,5.0,1
+TEL-10603,54.0,96.07,4952.81,Month-to-month,Mailed check,Fiber optic,No,Yes,No,5.0,360.4,4.0,1
+TEL-10604,10.0,48.95,501.79,Month-to-month,Bank transfer,DSL,No,No,Yes,0.0,155.2,6.0,1
+TEL-10605,60.0,72.01,4128.48,One year,Electronic check,DSL,No,No,Yes,3.0,115.8,9.0,0
+TEL-10606,39.0,50.39,1808.73,Month-to-month,,DSL,No,No,Yes,0.0,113.6,7.0,1
+TEL-10607,24.0,79.69,1865.95,Two year,Bank transfer,Fiber optic,No,Yes,No,0.0,355.0,10.0,0
+TEL-10608,38.0,86.56,3031.5,Month-to-month,Electronic check,Fiber optic,Yes,Yes,No,4.0,188.2,6.0,1
+TEL-10609,70.0,65.53,4762.66,One year,Bank transfer,Fiber optic,No,No,No,1.0,363.9,7.0,0
+TEL-10610,62.0,110.56,6878.27,Month-to-month,Mailed check,Fiber optic,Yes,Yes,Yes,2.0,216.9,6.0,0
+TEL-10611,61.0,95.03,5772.44,One year,Credit card,Fiber optic,No,No,Yes,0.0,242.2,8.0,0
+TEL-10612,34.0,101.71,3272.12,One year,Credit card,Fiber optic,Yes,Yes,Yes,3.0,291.7,8.0,1
+TEL-10613,57.0,45.49,2621.43,Month-to-month,Mailed check,DSL,No,No,Yes,3.0,264.4,4.0,1
+TEL-10614,28.0,113.21,,Two year,Bank transfer,Fiber optic,Yes,Yes,No,1.0,412.3,6.0,1
+TEL-10615,50.0,20.66,958.48,Month-to-month,Electronic check,None,No,No,Yes,3.0,63.9,5.0,1
+TEL-10616,47.0,65.44,3181.82,Month-to-month,Mailed check,DSL,Yes,Yes,Yes,2.0,164.6,8.0,0
+TEL-10617,18.0,67.65,1212.01,One year,Electronic check,DSL,No,No,Yes,2.0,42.6,9.0,0
+TEL-10618,20.0,66.26,1355.71,Two year,Credit card,DSL,No,Yes,Yes,0.0,153.6,10.0,0
+TEL-10619,5.0,82.91,395.55,Month-to-month,Credit card,DSL,Yes,No,No,2.0,114.8,6.0,1
+TEL-10620,11.0,56.36,580.2,Month-to-month,Credit card,DSL,No,No,Yes,7.0,100.1,3.0,1
+TEL-10621,32.0,20.23,654.69,Two year,Credit card,None,No,No,No,1.0,33.5,9.0,0
+TEL-10622,35.0,62.19,2227.16,One year,Credit card,DSL,Yes,Yes,No,0.0,119.1,7.0,0
+TEL-10623,12.0,42.45,494.21,Two year,Electronic check,DSL,No,Yes,No,1.0,192.8,5.0,0
+TEL-10624,31.0,57.35,1641.1,Month-to-month,Credit card,DSL,No,Yes,No,3.0,38.5,6.0,1
+TEL-10625,44.0,78.87,3561.8,One year,Bank transfer,DSL,Yes,Yes,No,0.0,149.1,7.0,0
+TEL-10626,17.0,87.69,1411.41,Month-to-month,Mailed check,Fiber optic,No,No,No,1.0,271.6,6.0,0
+TEL-10627,25.0,62.19,1498.89,Two year,Bank transfer,DSL,Yes,No,Yes,1.0,122.5,8.0,0
+TEL-10628,27.0,50.55,1367.13,Month-to-month,Electronic check,DSL,No,Yes,Yes,2.0,161.8,6.0,1
+TEL-10629,37.0,26.16,903.06,One year,Electronic check,None,No,No,Yes,0.0,5.0,10.0,0
+TEL-10630,27.0,69.62,1746.95,Month-to-month,Electronic check,DSL,No,Yes,Yes,5.0,154.0,6.0,1
+TEL-10631,54.0,58.09,2896.39,One year,Electronic check,DSL,No,No,Yes,2.0,133.3,8.0,0
+TEL-10632,24.0,25.58,637.96,One year,Mailed check,None,No,No,No,1.0,5.0,7.0,0
+TEL-10633,32.0,74.43,2287.63,Month-to-month,Credit card,Fiber optic,No,No,Yes,3.0,294.1,6.0,1
+TEL-10634,28.0,98.24,2766.91,Two year,Bank transfer,Fiber optic,Yes,No,Yes,2.0,311.5,6.0,1
+TEL-10635,14.0,66.25,972.58,Month-to-month,Mailed check,Fiber optic,Yes,Yes,No,0.0,277.8,6.0,0
+TEL-10636,50.0,91.64,4614.21,One year,Mailed check,Fiber optic,No,Yes,Yes,1.0,320.4,10.0,0
+TEL-10637,17.0,114.42,1922.31,Month-to-month,Mailed check,Fiber optic,Yes,No,No,3.0,304.7,6.0,1
+TEL-10638,22.0,75.67,1644.3,Month-to-month,Electronic check,Fiber optic,Yes,No,Yes,3.0,286.4,6.0,0
+TEL-10639,58.0,59.71,3355.82,Month-to-month,Credit card,DSL,Yes,No,No,3.0,232.4,5.0,1
+TEL-10640,69.0,53.92,3712.93,Month-to-month,Electronic check,DSL,No,No,No,2.0,167.8,9.0,0
+TEL-10641,49.0,85.61,4382.16,Month-to-month,Bank transfer,Fiber optic,Yes,No,Yes,1.0,299.0,8.0,1
+TEL-10642,66.0,71.85,4848.54,One year,Bank transfer,DSL,Yes,No,Yes,1.0,153.0,10.0,0
+TEL-10643,62.0,94.49,,One year,Bank transfer,Fiber optic,Yes,No,Yes,1.0,263.5,9.0,0
+TEL-10644,35.0,25.45,857.99,One year,Credit card,None,No,No,Yes,0.0,5.0,10.0,0
+TEL-10645,56.0,89.57,5190.77,Month-to-month,Electronic check,Fiber optic,No,No,Yes,4.0,302.4,8.0,0
+TEL-10646,24.0,68.16,1533.85,Month-to-month,Credit card,DSL,Yes,Yes,No,1.0,76.4,7.0,0
+TEL-10647,34.0,112.21,3931.3,Month-to-month,Bank transfer,Fiber optic,No,No,Yes,3.0,341.3,6.0,1
+TEL-10648,39.0,61.44,2283.92,One year,Credit card,DSL,No,Yes,No,0.0,117.2,10.0,0
+TEL-10649,70.0,97.86,6939.47,Two year,Bank transfer,Fiber optic,Yes,Yes,Yes,1.0,300.4,7.0,0
+TEL-10650,62.0,37.75,2398.56,Month-to-month,Credit card,DSL,No,No,No,1.0,113.7,6.0,0
+TEL-10651,36.0,82.84,2928.59,One year,,Fiber optic,No,Yes,Yes,0.0,482.7,8.0,1
+TEL-10652,47.0,34.9,1550.08,Month-to-month,Mailed check,None,No,No,Yes,2.0,5.0,4.0,0
+TEL-10653,15.0,55.31,854.39,Month-to-month,Credit card,DSL,Yes,Yes,Yes,4.0,31.2,6.0,1
+TEL-10654,58.0,41.5,2329.44,Month-to-month,Bank transfer,DSL,Yes,No,Yes,5.0,57.0,4.0,0
+TEL-10655,40.0,24.31,935.15,Month-to-month,Mailed check,None,No,No,No,4.0,66.8,5.0,0
+TEL-10656,39.0,37.02,1424.0,One year,Credit card,None,No,No,Yes,0.0,98.5,8.0,0
+TEL-10657,56.0,88.4,4834.37,Two year,Mailed check,Fiber optic,No,Yes,Yes,1.0,282.5,8.0,0
+TEL-10658,46.0,78.81,3657.15,Month-to-month,Bank transfer,Fiber optic,No,No,Yes,3.0,390.3,6.0,1
+TEL-10659,6.0,72.34,407.06,One year,Electronic check,Fiber optic,Yes,No,No,2.0,360.8,7.0,0
+TEL-10660,21.0,92.3,1893.02,One year,Electronic check,Fiber optic,No,Yes,Yes,2.0,309.6,7.0,0
+TEL-10661,13.0,60.28,811.79,Two year,Credit card,DSL,No,No,Yes,2.0,130.7,6.0,1
+TEL-10662,53.0,19.0,931.16,One year,Mailed check,None,No,No,Yes,0.0,34.9,8.0,0
+TEL-10663,3.0,34.78,102.2,Month-to-month,Mailed check,None,No,No,Yes,1.0,73.3,7.0,0
+TEL-10664,15.0,69.27,1045.15,One year,Electronic check,DSL,Yes,No,Yes,1.0,166.9,4.0,1
+TEL-10665,44.0,64.76,2950.32,Month-to-month,Mailed check,DSL,No,No,No,1.0,107.8,7.0,0
+TEL-10666,51.0,29.54,1502.31,Two year,Credit card,None,No,No,Yes,1.0,15.4,8.0,0
+TEL-10667,37.0,30.21,1148.15,Month-to-month,Credit card,None,No,No,No,1.0,134.0,7.0,0
+TEL-10668,62.0,94.95,5586.37,One year,Electronic check,Fiber optic,Yes,No,Yes,1.0,333.8,6.0,1
+TEL-10669,67.0,70.25,4546.09,Month-to-month,Bank transfer,DSL,Yes,No,Yes,1.0,192.8,7.0,0
+TEL-10670,10.0,19.0,198.07,Month-to-month,Mailed check,None,No,No,Yes,2.0,54.7,6.0,0
+TEL-10671,69.0,67.74,4838.48,Two year,Bank transfer,Fiber optic,No,No,Yes,2.0,335.0,10.0,0
+TEL-10672,45.0,75.01,3350.25,One year,Mailed check,Fiber optic,No,No,Yes,1.0,326.0,9.0,0
+TEL-10673,46.0,22.77,1028.37,Month-to-month,Mailed check,None,No,No,Yes,1.0,74.4,5.0,0
+TEL-10674,7.0,27.69,189.69,Two year,Mailed check,None,No,No,Yes,0.0,64.5,7.0,0
+TEL-10675,45.0,27.08,1130.43,Two year,Bank transfer,None,No,No,No,2.0,39.5,,0
+TEL-10676,53.0,70.61,3877.09,Month-to-month,Mailed check,DSL,No,Yes,Yes,2.0,106.8,5.0,0
+TEL-10677,42.0,92.91,4005.08,One year,Mailed check,Fiber optic,No,No,Yes,0.0,341.2,8.0,0
+TEL-10678,7.0,73.71,505.3,Month-to-month,Credit card,Fiber optic,No,No,Yes,2.0,316.3,6.0,1
+TEL-10679,38.0,62.27,2262.92,One year,Bank transfer,DSL,No,Yes,Yes,0.0,128.0,8.0,0
+TEL-10680,68.0,45.95,3013.93,Month-to-month,Electronic check,DSL,No,No,No,1.0,292.3,10.0,1
+TEL-10681,53.0,58.21,2887.72,Month-to-month,Credit card,DSL,No,Yes,Yes,2.0,60.4,6.0,0
+TEL-10682,10.0,63.06,639.32,Two year,Credit card,DSL,No,Yes,Yes,3.0,197.7,7.0,0
+TEL-10683,70.0,49.62,3446.89,Two year,Electronic check,Fiber optic,No,No,Yes,1.0,272.6,8.0,0
+TEL-10684,70.0,82.91,5516.03,Two year,Bank transfer,DSL,No,Yes,Yes,0.0,152.2,10.0,0
+TEL-10685,13.0,87.38,1137.07,Two year,Electronic check,Fiber optic,No,No,No,0.0,461.3,9.0,0
+TEL-10686,58.0,82.34,5001.61,One year,Bank transfer,Fiber optic,No,Yes,Yes,1.0,267.1,8.0,0
+TEL-10687,30.0,100.31,2816.44,One year,Electronic check,Fiber optic,No,No,No,2.0,280.2,7.0,1
+TEL-10688,43.0,84.7,3567.81,One year,Bank transfer,Fiber optic,No,Yes,Yes,0.0,319.0,7.0,1
+TEL-10689,33.0,25.26,820.44,Month-to-month,Electronic check,None,No,No,No,1.0,5.0,5.0,0
+TEL-10690,57.0,77.37,4152.91,Month-to-month,Mailed check,Fiber optic,No,No,Yes,2.0,368.6,8.0,0
+TEL-10691,72.0,103.69,7384.34,Month-to-month,Credit card,Fiber optic,No,Yes,Yes,1.0,290.6,7.0,0
+TEL-10692,58.0,67.0,3881.25,One year,Mailed check,DSL,Yes,Yes,No,0.0,181.0,5.0,0
+TEL-10693,68.0,61.42,3927.87,Month-to-month,Credit card,DSL,No,Yes,Yes,1.0,71.9,10.0,0
+TEL-10694,69.0,93.44,6061.25,Month-to-month,Credit card,Fiber optic,No,No,Yes,1.0,220.6,6.0,1
+TEL-10695,7.0,95.56,689.87,One year,Credit card,Fiber optic,Yes,No,No,0.0,307.4,7.0,0
+TEL-10696,19.0,81.48,1486.94,Month-to-month,Electronic check,Fiber optic,No,No,Yes,2.0,233.7,8.0,1
+TEL-10697,52.0,64.55,3363.12,Month-to-month,Credit card,DSL,No,No,No,4.0,228.5,6.0,0
+TEL-10698,43.0,106.12,4569.92,Two year,Electronic check,Fiber optic,No,No,No,0.0,235.9,8.0,0
+TEL-10699,4.0,85.02,,Two year,Mailed check,Fiber optic,No,No,No,0.0,262.9,6.0,1
+TEL-10700,7.0,83.11,591.19,Month-to-month,Credit card,Fiber optic,No,No,No,1.0,342.7,4.0,1
+TEL-10701,38.0,55.62,2175.43,Month-to-month,Bank transfer,DSL,No,No,Yes,2.0,112.7,6.0,1
+TEL-10702,45.0,94.45,4255.68,Month-to-month,Mailed check,Fiber optic,No,No,Yes,3.0,236.5,7.0,1
+TEL-10703,13.0,19.0,241.67,Two year,Mailed check,None,No,No,Yes,1.0,137.2,8.0,0
+TEL-10704,13.0,85.36,1077.68,Two year,Credit card,Fiber optic,No,Yes,No,2.0,264.9,6.0,0
+TEL-10705,10.0,45.39,439.95,Month-to-month,Bank transfer,DSL,No,Yes,No,0.0,134.2,7.0,0
+TEL-10706,41.0,76.75,3066.17,One year,Mailed check,Fiber optic,No,Yes,Yes,0.0,308.5,6.0,1
+TEL-10707,1.0,77.08,72.21,Month-to-month,Credit card,Fiber optic,No,No,Yes,2.0,359.1,6.0,1
+TEL-10708,42.0,87.47,3582.32,Month-to-month,Electronic check,Fiber optic,No,Yes,Yes,5.0,345.4,5.0,1
+TEL-10709,35.0,40.81,1386.4,Two year,Electronic check,None,No,No,Yes,3.0,5.0,10.0,0
+TEL-10710,34.0,29.09,914.38,Month-to-month,Bank transfer,None,No,No,No,1.0,7.1,7.0,0
+TEL-10711,49.0,73.34,3434.7,Month-to-month,Credit card,Fiber optic,No,No,Yes,1.0,307.5,6.0,0
+TEL-10712,38.0,75.08,2903.68,Month-to-month,Electronic check,Fiber optic,No,No,No,3.0,361.2,6.0,1
+TEL-10713,53.0,37.06,1954.62,One year,Electronic check,None,No,No,No,0.0,5.0,8.0,0
+TEL-10714,56.0,64.7,3713.06,Two year,Electronic check,DSL,No,No,No,1.0,256.0,9.0,0
+TEL-10715,67.0,88.27,5858.2,Two year,Credit card,Fiber optic,No,Yes,Yes,0.0,278.2,9.0,0
+TEL-10716,58.0,77.8,4652.42,Month-to-month,Electronic check,Fiber optic,No,No,No,1.0,319.5,6.0,1
+TEL-10717,38.0,64.69,,Month-to-month,Mailed check,DSL,No,No,No,1.0,81.2,5.0,0
+TEL-10718,36.0,52.56,1764.96,Two year,Credit card,DSL,Yes,No,No,1.0,73.6,8.0,0
+TEL-10719,17.0,57.72,1027.37,Month-to-month,Electronic check,DSL,No,No,Yes,2.0,96.9,8.0,1
+TEL-10720,44.0,45.59,1849.33,Two year,Bank transfer,None,No,No,Yes,0.0,5.0,9.0,0
+TEL-10721,11.0,55.95,613.97,One year,Mailed check,DSL,No,No,No,0.0,122.2,9.0,0
+TEL-10722,68.0,74.63,5191.7,Month-to-month,Credit card,Fiber optic,No,No,Yes,0.0,266.2,9.0,0
+TEL-10723,61.0,65.9,3871.75,Two year,Mailed check,DSL,Yes,No,Yes,0.0,183.3,9.0,0
+TEL-10724,9.0,83.53,750.13,Month-to-month,Mailed check,Fiber optic,No,Yes,Yes,1.0,276.9,,1
+TEL-10725,57.0,74.76,4121.02,Month-to-month,Electronic check,Fiber optic,No,Yes,Yes,2.0,270.8,7.0,1
+TEL-10726,9.0,88.66,740.39,One year,Bank transfer,Fiber optic,No,No,Yes,0.0,298.4,9.0,0
+TEL-10727,52.0,106.62,5106.8,Month-to-month,Credit card,Fiber optic,Yes,Yes,Yes,1.0,374.6,8.0,0
+TEL-10728,7.0,59.05,385.38,One year,Electronic check,DSL,Yes,No,Yes,1.0,156.8,8.0,1
+TEL-10729,36.0,78.42,2633.39,One year,Mailed check,Fiber optic,No,No,No,1.0,314.5,7.0,0
+TEL-10730,48.0,72.87,3495.72,Two year,Credit card,Fiber optic,No,No,No,2.0,241.2,7.0,0
+TEL-10731,53.0,66.58,3487.67,Two year,Electronic check,DSL,Yes,Yes,Yes,2.0,82.2,8.0,0
+TEL-10732,31.0,56.66,1719.94,Month-to-month,Electronic check,DSL,Yes,No,Yes,1.0,74.7,7.0,0
+TEL-10733,67.0,50.4,3410.4,Month-to-month,Bank transfer,DSL,No,Yes,Yes,2.0,216.9,9.0,0
+TEL-10734,56.0,41.98,2167.95,One year,Electronic check,None,No,No,Yes,1.0,54.2,5.0,0
+TEL-10735,15.0,58.43,837.21,Two year,Electronic check,DSL,No,No,No,0.0,97.6,8.0,0
+TEL-10736,49.0,93.44,4674.99,Month-to-month,Mailed check,Fiber optic,No,Yes,Yes,3.0,289.0,6.0,1
+TEL-10737,53.0,76.39,4203.72,Month-to-month,Electronic check,DSL,Yes,Yes,Yes,0.0,99.6,6.0,1
+TEL-10738,25.0,67.32,1644.26,Month-to-month,Mailed check,DSL,No,Yes,Yes,2.0,96.3,7.0,1
+TEL-10739,54.0,86.08,4325.69,Month-to-month,Bank transfer,Fiber optic,Yes,No,Yes,4.0,345.3,5.0,1
+TEL-10740,65.0,92.59,6161.8,One year,Bank transfer,Fiber optic,Yes,No,No,1.0,304.2,8.0,0
+TEL-10741,59.0,85.44,,Month-to-month,Electronic check,Fiber optic,No,Yes,No,3.0,434.5,9.0,1
+TEL-10742,55.0,92.17,,Two year,Credit card,Fiber optic,No,Yes,Yes,0.0,388.8,10.0,0
+TEL-10743,46.0,85.25,3731.84,Two year,Electronic check,Fiber optic,No,No,Yes,0.0,392.0,9.0,0
+TEL-10744,20.0,92.36,1709.98,Two year,Bank transfer,Fiber optic,Yes,Yes,No,0.0,356.9,8.0,0
+TEL-10745,58.0,19.0,1098.52,Month-to-month,Mailed check,None,No,No,Yes,1.0,5.0,7.0,0
+TEL-10746,27.0,25.39,711.77,Month-to-month,Credit card,None,No,No,No,1.0,57.9,9.0,1
+TEL-10747,39.0,80.06,3147.71,One year,Electronic check,Fiber optic,No,No,No,0.0,300.8,9.0,0
+TEL-10748,23.0,19.0,420.06,Two year,Electronic check,None,No,No,Yes,1.0,114.7,6.0,0
+TEL-10749,23.0,94.82,2188.66,Month-to-month,Mailed check,Fiber optic,Yes,No,No,4.0,342.2,3.0,1
+TEL-10750,12.0,33.17,409.25,Two year,Electronic check,None,No,No,Yes,0.0,39.4,8.0,0
+TEL-10751,70.0,48.02,3300.42,Month-to-month,Electronic check,None,No,No,No,4.0,32.0,6.0,0
+TEL-10752,11.0,84.28,951.71,Two year,Bank transfer,Fiber optic,No,Yes,Yes,1.0,415.7,5.0,0
+TEL-10753,7.0,56.88,386.59,Month-to-month,Credit card,DSL,Yes,No,Yes,3.0,66.1,6.0,0
+TEL-10754,68.0,19.0,1247.18,Month-to-month,Electronic check,None,No,No,Yes,3.0,126.1,6.0,0
+TEL-10755,40.0,25.98,1034.82,Month-to-month,Credit card,None,No,No,Yes,3.0,14.8,7.0,0
+TEL-10756,32.0,25.92,813.19,Month-to-month,Credit card,None,No,No,Yes,4.0,5.0,6.0,1
+TEL-10757,54.0,46.29,2617.21,Month-to-month,Credit card,DSL,No,No,Yes,3.0,103.6,5.0,0
+TEL-10758,28.0,86.34,2386.41,Month-to-month,Bank transfer,Fiber optic,No,Yes,Yes,1.0,229.2,7.0,1
+TEL-10759,10.0,19.0,184.31,Month-to-month,Bank transfer,None,No,No,Yes,1.0,61.0,5.0,1
+TEL-10760,53.0,62.8,3233.01,One year,Mailed check,DSL,No,No,Yes,0.0,87.9,8.0,0
+TEL-10761,13.0,52.68,678.84,Month-to-month,Bank transfer,DSL,No,Yes,No,2.0,154.3,5.0,0
+TEL-10762,40.0,81.67,3156.18,One year,Credit card,Fiber optic,No,No,No,5.0,382.4,8.0,0
+TEL-10763,69.0,40.45,2830.06,Two year,Electronic check,DSL,No,No,Yes,2.0,108.0,8.0,0
+TEL-10764,68.0,84.47,5568.69,Month-to-month,Electronic check,Fiber optic,Yes,No,Yes,5.0,305.3,8.0,0
+TEL-10765,26.0,51.34,1294.71,Month-to-month,Electronic check,DSL,No,No,No,6.0,73.3,7.0,1
+TEL-10766,57.0,87.89,5010.76,Two year,Credit card,Fiber optic,No,Yes,No,1.0,298.6,7.0,0
+TEL-10767,45.0,58.56,2445.23,Two year,Mailed check,DSL,No,No,Yes,1.0,286.6,4.0,0
+TEL-10768,35.0,37.67,1325.3,Month-to-month,Bank transfer,None,No,No,No,2.0,67.8,8.0,0
+TEL-10769,11.0,66.96,725.99,Two year,Credit card,DSL,No,Yes,Yes,2.0,130.4,6.0,0
+TEL-10770,28.0,71.14,1949.88,Month-to-month,Credit card,DSL,Yes,No,Yes,2.0,111.4,5.0,0
+TEL-10771,47.0,101.74,4846.35,Month-to-month,Electronic check,Fiber optic,No,Yes,No,1.0,317.7,6.0,1
+TEL-10772,72.0,29.41,2156.85,One year,Credit card,None,No,No,No,2.0,32.2,8.0,0
+TEL-10773,1.0,61.65,63.5,Month-to-month,Credit card,DSL,Yes,No,No,4.0,122.0,6.0,1
+TEL-10774,52.0,97.59,4915.97,One year,Electronic check,Fiber optic,No,Yes,Yes,0.0,349.2,9.0,0
+TEL-10775,61.0,100.19,5882.5,Month-to-month,Bank transfer,Fiber optic,Yes,No,Yes,2.0,267.6,9.0,0
+TEL-10776,69.0,94.16,6580.62,One year,Mailed check,Fiber optic,No,Yes,Yes,2.0,267.3,9.0,0
+TEL-10777,31.0,40.18,1240.14,Month-to-month,Bank transfer,DSL,No,No,Yes,1.0,165.4,6.0,0
+TEL-10778,9.0,19.0,171.36,Month-to-month,Mailed check,None,No,No,Yes,3.0,5.0,5.0,1
+TEL-10779,20.0,51.39,1019.8,Month-to-month,Electronic check,DSL,No,No,Yes,1.0,185.1,7.0,0
+TEL-10780,62.0,103.41,6542.53,Month-to-month,Electronic check,Fiber optic,Yes,Yes,Yes,2.0,319.2,8.0,0
+TEL-10781,64.0,23.8,1438.98,One year,Electronic check,None,No,No,No,2.0,5.0,9.0,0
+TEL-10782,46.0,98.8,4509.54,Month-to-month,Electronic check,Fiber optic,No,Yes,Yes,1.0,326.0,7.0,0
+TEL-10783,9.0,36.49,308.89,Month-to-month,Bank transfer,None,No,No,Yes,3.0,5.0,5.0,1
+TEL-10784,9.0,93.39,817.77,Month-to-month,Mailed check,Fiber optic,No,No,No,4.0,358.1,6.0,1
+TEL-10785,35.0,65.45,2305.23,Month-to-month,,DSL,No,No,Yes,1.0,131.3,6.0,0
+TEL-10786,43.0,19.0,804.01,Two year,Bank transfer,None,No,No,No,0.0,126.8,7.0,0
+TEL-10787,3.0,92.59,269.26,Month-to-month,Bank transfer,Fiber optic,No,Yes,Yes,2.0,378.9,4.0,0
+TEL-10788,50.0,54.23,2806.53,Two year,Mailed check,DSL,No,Yes,Yes,3.0,86.7,7.0,1
+TEL-10789,40.0,19.0,,Month-to-month,Credit card,None,No,No,No,1.0,5.0,8.0,0
+TEL-10790,1.0,87.27,86.26,One year,Mailed check,Fiber optic,Yes,No,Yes,0.0,278.5,9.0,1
+TEL-10791,7.0,100.59,734.76,Month-to-month,Credit card,Fiber optic,No,Yes,No,1.0,252.8,4.0,1
+TEL-10792,33.0,66.38,2136.14,Month-to-month,Electronic check,DSL,Yes,No,No,1.0,245.4,6.0,1
+TEL-10793,53.0,101.17,5482.38,Two year,Bank transfer,Fiber optic,No,No,Yes,2.0,319.4,7.0,1
+TEL-10794,60.0,91.68,5180.83,Two year,Credit card,Fiber optic,Yes,No,No,1.0,371.3,10.0,0
+TEL-10795,32.0,91.25,2794.89,Two year,Credit card,DSL,Yes,Yes,No,1.0,129.3,,0
+TEL-10796,22.0,55.69,1181.01,Month-to-month,Bank transfer,DSL,No,No,No,1.0,135.1,6.0,1
+TEL-10797,70.0,88.21,5765.67,Month-to-month,Bank transfer,Fiber optic,No,Yes,Yes,3.0,318.2,5.0,0
+TEL-10798,34.0,69.85,2339.83,One year,Mailed check,Fiber optic,No,No,Yes,1.0,380.9,8.0,0
+TEL-10799,23.0,34.55,750.94,Month-to-month,Bank transfer,None,No,No,No,2.0,42.1,6.0,0
+TEL-10800,32.0,49.23,1579.21,One year,Bank transfer,DSL,No,No,Yes,1.0,86.8,7.0,0
+TEL-10001,7.0,60.66,436.1,Month-to-month,Credit card,DSL,No,Yes,No,1.0,209.8,8.0,0
+TEL-10002,56.0,68.05,3874.44,Two year,Mailed check,DSL,No,Yes,No,3.0,150.0,7.0,0
+TEL-10003,48.0,19.0,951.53,Two year,Credit card,None,No,No,Yes,0.0,5.0,8.0,0
+TEL-10004,32.0,50.65,1697.41,Month-to-month,Bank transfer,DSL,No,Yes,Yes,2.0,213.0,2.0,0
+TEL-10005,32.0,83.93,2782.79,Two year,Electronic check,Fiber optic,Yes,No,Yes,2.0,287.8,8.0,0
+TEL-10006,62.0,96.95,,Two year,Credit card,Fiber optic,Yes,Yes,Yes,1.0,398.1,9.0,0
+TEL-10007,7.0,65.9,477.07,Month-to-month,Mailed check,DSL,Yes,Yes,No,2.0,222.2,6.0,1
+TEL-10008,51.0,66.75,3503.05,Two year,Electronic check,DSL,No,Yes,Yes,0.0,148.1,8.0,0

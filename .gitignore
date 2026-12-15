@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.db
+*.sqlite*
+backend/artifacts/
+artifacts/*.joblib
+.env
+node_modules/
+frontend/dist/
+.pytest_cache/
+.DS_Store
+Thumbs.db
